@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bella · CS &amp; Finance Portfolio</title>
+<meta name="claude:search" content="Interactive portfolio website for Bella, a Northeastern University computer science and business student concentrating in finance, with co-ops at AEW Capital Management, Bain Capital and Fidelity. It is a dreamy anime-style night sky with twinkling stars, shooting stars, an aurora and a moon with a black cat. Hovering the moon or the navigation bar reveals a glowing nebula.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" id="sky"></div><div class="aurora"></div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="st" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.5 10.2 12 12-7.5 1.8-11.2 5.5-12 12-.8-6.5-4.5-10.2-12-12C7.5 10.2 11.200 6.500 12 0z"/></symbol></defs></svg>
+
+<div class="wrap">
+<nav class="navbar" id="nav"><span class="nebula"></span><b>✦ Bella</b>
+  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a><a href="#certs">Certs</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+  <div>
+    <div class="label">Northeastern · Computer Science &amp; Business (Finance)</div>
+    <h1>I Build Data &amp; Software for <em>Finance</em>, One Star at a Time.</h1>
+    <p>Hi, I’m Bella. A Khoury College student with co-ops at AEW Capital Management, Bain Capital and Fidelity, turning messy financial data into tools people trust.</p>
+    <div class="btns"><a class="btn main" href="#experience">See my work</a><a class="btn" href="#contact">Say hello</a></div>
+    <div class="stats"><div><b>3.78</b>GPA</div><div><b>3</b>finance firms</div></div>
+  </div>
+  <div>
+    <div class="moon" id="moon" tabindex="0" aria-label="Moon with a black cat. Hover or tap for a nebula">
+      <div class="moon-neb"></div>
+      <svg viewBox="0 0 300 300">
+        <defs><radialGradient id="mg" cx="40%" cy="35%"><stop offset="0" stop-color="#fff8dc"/><stop offset=".7" stop-color="#d9d4c0"/><stop offset="1" stop-color="#aab0cf"/></radialGradient>
+        <radialGradient id="gl"><stop offset=".6" stop-color="#f6d98a" stop-opacity=".35"/><stop offset="1" stop-color="#f6d98a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="150" cy="150" r="148" fill="url(#gl)"/><circle cx="150" cy="150" r="105" fill="url(#mg)"/>
+        <circle cx="112" cy="125" r="16" fill="#000" opacity=".07"/><circle cx="185" cy="175" r="22" fill="#000" opacity=".07"/><circle cx="140" cy="205" r="10" fill="#000" opacity=".07"/>
+        <g fill="#0a0d26" transform="translate(-6 8)"><path d="M205 64c-10 0-18 8-18 18 0 5 2 9 5 12l-4 14h34l-4-14c3-3 5-7 5-12 0-10-8-18-18-18z"/><path d="M188 66l-2-18 14 10zM222 66l2-18-14 10z"/></g>
+        <circle class="eye" cx="195" cy="82" r="3" fill="#fff"/><circle class="eye" cx="212" cy="82" r="3" fill="#fff"/>
+        <use href="#st" x="12" y="40" width="30" height="30" fill="#f6d98a"/><use href="#st" x="250" y="200" width="26" height="26" fill="#f6d98a"/><use href="#st" x="40" y="230" width="18" height="18" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="hint">✦ hover or tap the moon ✦</div>
+  </div>
+</header>
+
+<section id="about"><div class="label">About</div><h2>Education</h2>
+  <div class="cols">
+    <div class="card"><h3>Northeastern University</h3><p class="when">Khoury College of Computer Sciences · Sep 2023 – May 2027</p>
+      <p>B.S. Computer Science &amp; Business Administration, concentration in Finance. Boston, MA.</p>
+      <span class="tag">GPA 3.78 / 4.0</span><span class="tag">Dean’s List, Fall 2023 – Spring 2026</span><span class="tag">Women Who Empower Scholarship</span></div>
+    <div class="card"><h3>Relevant Coursework</h3><p style="margin:0 0 10px"> </p>
+      <span class="tag">Object-Oriented Design</span><span class="tag">Algorithms &amp; Data</span><span class="tag">Database Design</span><span class="tag">Investments</span><span class="tag">Financial Management</span><span class="tag">Management of Information Systems</span><span class="tag">Information Presentation &amp; Visualization</span><span class="tag">Foundations of Data Science</span><span class="tag">Mathematics of Data Models</span><span class="tag">Discrete Structures</span><span class="tag">Financial Accounting</span><span class="tag">Marketing</span><span class="tag">Macroeconomics</span><span class="tag">Statistics</span></div>
+    <div class="card" style="grid-column:1/-1"><h3>Clubs</h3><ul><li><b>Scout</b>, Junior Developer</li><li><b>Kaleidoscope</b>, Community Events / Employer Connections</li><li><b>ZOR!</b>, Software Developer</li><li><b>GirlsWhoCode</b>, Finance Chair</li><li><b>PawHacks Hackathon</b>, Design Co-Lead</li><li><b>Rewriting the Code</b></li><li><b>Adobe Student Ambassador</b></li></ul></div>
+  </div>
+</section>
+
+<section id="experience"><div class="label">Experience</div><h2>Work Experience</h2>
+  <div class="grid">
+    <article class="card exp"><h3>Data Science Co-op</h3><div class="when">AEW Capital Management · Aug 2026 – Present</div><p><span class="tag">Python</span><span class="tag">Databricks</span></p>
+      <ul><li>Building an in-house AI agent that parses legal documents and guidelines to produce structured contract risk analyses and recommendations, saving 100+ review hours.</li><li>Generated 1,000+ dataset metadata records with a notebook, improving data governance and discoverability.</li></ul></article>
+    <article class="card exp"><h3>Developer</h3><div class="when">Bain Capital · Aug – Dec 2025</div><p><span class="tag">Python</span><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">Kubernetes</span><span class="tag">OpenLens</span></p>
+      <ul><li>Completed a 100% migration of the Coinvestor Loan Tracking system to a Flask and PostgreSQL RDS architecture on a high-availability cluster.</li><li>Cut AWS costs by $250K a year with a Bash script that found and removed 200+ unused Lambda stacks.</li><li>Added list-maintenance features to the PE deal tracking platform so admins can edit and extend vertical classifications without manual backend updates.</li><li>Integrated Affinity CRM data into Glean’s knowledge index with a custom upload script, keeping records searchable with proper permissions and metadata.</li><li>Automated insider-trading monitoring by cross-referencing expert network usage reports with security transactions, producing clear “Hits” for Compliance review.</li></ul></article>
+    <article class="card exp"><h3>Data Engineer</h3><div class="when">Fidelity Investments · Jun – Aug 2025 &amp; 2026</div><p><span class="tag">Python</span><span class="tag">Snowflake</span><span class="tag">JMS Server</span><span class="tag">Oracle APEX</span><span class="tag">Vim</span><span class="tag">SQL</span></p>
+      <ul><li>Built automated Control-M data quality tests across 20+ data lake datasets.</li><li>Created a full-stack migration validation tool that automated trade allocation checks and removed manual CLI workflows.</li></ul></article>
+    <article class="card exp"><h3>Teaching Assistant</h3><div class="when">Northeastern University · Sep 2024 – Apr 2026</div><p>Khoury College · CS3200 Database Design (May–Jun 2025, Jan–Apr 2026) &amp; CS1800 Discrete Structures (Sep–Dec 2024)</p>
+      <ul><li>Supported 100+ students in relational database design with MySQL, normalization, triggers, stored procedures and functions, and reviewed SQL and NoSQL projects.</li><li>Mentored 100+ students in discrete math through tutoring, weekly office hours and recitations.</li><li>Standardized grading rubrics for 100+ weekly submissions.</li></ul></article><article class="card exp"><h3>Student Ambassador</h3><div class="when">Adobe · Nov 2024 – Present</div><p><span class="tag">Adobe Creative Suite</span><span class="tag">Brand Ambassadorship</span></p><ul><li>Teach peers to use Adobe Express for academic and personal projects, and plan 2+ campus workshops a year.</li><li>Work with faculty, staff and student orgs to spotlight Adobe tools, and promote them through content on personal social channels.</li></ul></article><article class="card exp"><h3>Student WordPress Developer</h3><div class="when">Northeastern Center for Transformative Action · Jan – Jun 2024</div><p><span class="tag">WordPress</span></p><ul><li>Designed and launched a modernized site under the Northeastern domain, improving content organization and UX in line with university branding.</li><li>Collaborated with staff to match design and messaging to community goals.</li></ul></article><article class="card exp"><h3>Problem Database Fellow</h3><div class="when">Northeastern Experiential Entrepreneurship · Jan – Apr 2024</div><p><span class="tag">Airtable</span><span class="tag">Data Management</span></p><ul><li>Interviewed 30+ stakeholders from groups like BART, Kapor Center and the ICA Fund to surface community issues, shaping themed prompts for PawHacks.</li><li>Kept an Airtable database to share insights between students and partners.</li></ul></article><article class="card exp"><h3>Intro to Marketing TA</h3><div class="when">Northeastern University · Jan – Apr 2024</div><p><span class="tag">Marketing</span></p><ul><li>Guided 50+ students in applying marketing concepts to real-world cases.</li><li>Ran a marketing simulation for 10 student teams, handling weekly decisions and performance tracking.</li></ul></article>
+  </div>
+</section>
+
+<section id="projects"><div class="label">Projects</div><h2>Things I’ve Built</h2>
+  <div class="grid">
+    <article class="card proj"><svg class="ripple" viewBox="0 0 100 100" fill="none" stroke="#f6d98a"><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="24" opacity=".6"/><circle cx="50" cy="50" r="38" opacity=".3"/><path d="M50 30v40M30 50h40" stroke-width="1.5"/></svg><h3>Suitable</h3><div class="when">Dec 2024</div><p><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Flask</span><span class="tag">REST API</span><span class="tag">Streamlit</span></p>
+      <ul><li>Engineered role-based access control in a Streamlit app across 4 user roles.</li><li>Built role-specific features for coffee chat scheduling, mentor availability, job postings and system administration.</li></ul></article>
+    <article class="card proj"><svg class="ripple" viewBox="0 0 100 100" fill="none" stroke="#f6d98a"><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="24" opacity=".6"/><circle cx="50" cy="50" r="38" opacity=".3"/><path d="M50 30v40M30 50h40" stroke-width="1.5"/></svg><h3>Stocks Portfolio Manager</h3><div class="when">Jun 2024</div><p><span class="tag">Java</span><span class="tag">Java Swing</span><span class="tag">MVC</span><span class="tag">Alpha Vantage API</span></p>
+      <ul><li>Developed a Java GUI app using the MVC pattern with real-time stock data from the Alpha Vantage API.</li><li>Implemented portfolio rebalancing, asset allocation and performance tracking.</li></ul></article><article class="card proj"><svg class="ripple" viewBox="0 0 100 100" fill="none" stroke="#f6d98a"><circle cx="50" cy="50" r="12"/><circle cx="50" cy="50" r="24" opacity=".6"/><circle cx="50" cy="50" r="38" opacity=".3"/><path d="M50 30v40M30 50h40" stroke-width="1.5"/></svg><h3>SecureHub · 2nd Place</h3><div class="when">Nov 2023</div><p><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span></p><ul><li>Built a responsive web app teaching Oakland residents online safety, with a password strength checker, cybersecurity quiz, data breach visualizations and a contact form.</li></ul></article>
+  </div>
+</section>
+
+<section id="leadership"><div class="label">Leadership</div><h2>Community &amp; Leadership</h2><div class="grid"><article class="card exp"><h3>Kaleidoscope</h3><div class="when">Khoury College · Sep 2025 – Present</div><p>Employer Connections &amp; Community Events</p><ul><li>Built a database of 50+ employer and alumni contacts to open up mentorship and sponsorship opportunities for student orgs.</li><li>Ran semester networking mixers connecting 100+ students with tech and finance professionals.</li><li>Wrote event messaging and promo materials highlighting student success stories.</li></ul></article><article class="card exp"><h3>PawHacks</h3><div class="when">Design Lead &amp; Founding Member · Nov 2023 – Apr 2024</div><ul><li>Co-organized the first student-led hackathon, handling sponsor outreach and budgets to secure funding from Khoury College, Celsius and Red Bull.</li><li>Drew 100 participants from five universities, 92% of them first-time hackers.</li><li>Designed communications that welcomed first-timers and built community.</li></ul></article><article class="card exp"><h3>Girls Who Code</h3><div class="when">Finance Chair &amp; Founding Member · Sep 2023 – Apr 2024</div><ul><li>Managed and allocated the club budget across weekly operations and student events.</li><li>Co-led financial planning for a 100+ person campus event on a $2,000 budget, applying cost-benefit analysis.</li></ul></article><article class="card exp"><h3>Scout</h3><div class="when">Khoury College · Junior Developer</div><p><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">CSS</span><span class="tag">Vite</span></p><ul><li>Developed a responsive landing page for TwoCents, a Gen-Z-focused fintech budgeting startup, to showcase app features, promote financial wellness and drive early user acquisition through waitlist integration.</li></ul></article><article class="card exp"><h3>ZOR!</h3><div class="when">Khoury College · Software Developer</div><p><span class="tag">SwiftUI</span><span class="tag">iOS</span></p><ul><li>Developed a SwiftUI iOS app that helps people with epilepsy and their caregivers manage seizure activity, track medications and monitor health metrics.</li></ul></article></div></section>
+
+<section id="skills"><div class="label">Skills</div><h2>What I Work With</h2>
+  <div class="cols">
+    <div class="card"><h3>Languages</h3><p> </p>
+      <span class="pill"><svg><use href="#st"/></svg>Java</span><span class="pill"><svg><use href="#st"/></svg>Python</span><span class="pill"><svg><use href="#st"/></svg>SQL</span><span class="pill"><svg><use href="#st"/></svg>Kotlin</span><span class="pill"><svg><use href="#st"/></svg>Swift</span><span class="pill"><svg><use href="#st"/></svg>JavaScript</span><span class="pill"><svg><use href="#st"/></svg>HTML/CSS</span><span class="pill"><svg><use href="#st"/></svg>R</span><span class="pill"><svg><use href="#st"/></svg>Visual Basic</span></div>
+    <div class="card"><h3>Software &amp; Dev Tools</h3><p> </p>
+      <span class="pill g"><svg><use href="#st"/></svg>Git/GitHub</span><span class="pill g"><svg><use href="#st"/></svg>Docker</span><span class="pill g"><svg><use href="#st"/></svg>Jupyter</span><span class="pill g"><svg><use href="#st"/></svg>Streamlit</span><span class="pill g"><svg><use href="#st"/></svg>MySQL</span><span class="pill g"><svg><use href="#st"/></svg>DataGrip</span><span class="pill g"><svg><use href="#st"/></svg>VS Code</span><span class="pill g"><svg><use href="#st"/></svg>IntelliJ</span><span class="pill g"><svg><use href="#st"/></svg>JUnit</span><span class="pill g"><svg><use href="#st"/></svg>PostgreSQL</span><span class="pill g"><svg><use href="#st"/></svg>Terraform</span><span class="pill g"><svg><use href="#st"/></svg>LaTeX</span><span class="pill g"><svg><use href="#st"/></svg>JSON</span></div><div class="card"><h3>Business &amp; Analytics Tools</h3><p> </p><span class="pill g"><svg><use href="#st"/></svg>Excel</span><span class="pill g"><svg><use href="#st"/></svg>Bloomberg Query Language</span><span class="pill g"><svg><use href="#st"/></svg>Tableau</span><span class="pill g"><svg><use href="#st"/></svg>SPSS</span><span class="pill g"><svg><use href="#st"/></svg>Airtable</span><span class="pill g"><svg><use href="#st"/></svg>Microsoft Suite</span><span class="pill g"><svg><use href="#st"/></svg>Adobe Creative Cloud</span><span class="pill g"><svg><use href="#st"/></svg>Canva</span><span class="pill g"><svg><use href="#st"/></svg>WordPress</span></div><div class="card"><h3>Data Science</h3><p> </p><span class="pill"><svg><use href="#st"/></svg>Pandas</span><span class="pill"><svg><use href="#st"/></svg>NumPy</span><span class="pill"><svg><use href="#st"/></svg>Matplotlib</span><span class="pill"><svg><use href="#st"/></svg>Seaborn</span><span class="pill"><svg><use href="#st"/></svg>Scikit-learn</span><span class="pill"><svg><use href="#st"/></svg>Altair</span><span class="pill"><svg><use href="#st"/></svg>D3</span><span class="pill"><svg><use href="#st"/></svg>Data visualization</span></div><div class="card"><h3>Off the Clock</h3><p>Esports, game marketing, player engagement, online communities, digital storytelling and content creation. I play VALORANT, League of Legends and Teamfight Tactics.</p></div>
+  </div>
+</section>
+
+<section id="certs"><div class="label">Certifications</div><h2>Licenses &amp; Certifications</h2><div class="grid"><div class="card cert"><h3>Environmental, Social &amp; Governance (ESG)</h3><p>Bloomberg · Nov 2026</p></div><div class="card cert"><h3>Databricks for Data Engineering</h3><p>Databricks</p></div><div class="card cert"><h3>Databricks Fundamentals Accreditation</h3><p>Databricks</p></div><div class="card cert"><h3>Intro to Distributed SQL &amp; CockroachDB</h3><p>Cockroach Labs · Jun 2025</p></div><div class="card cert"><h3>Bloomberg Spreadsheet Analysis</h3><p>Bloomberg · May 2025</p></div><div class="card cert"><h3>Bloomberg Finance Fundamentals</h3><p>Bloomberg · May 2025</p></div><div class="card cert"><h3>Leveraging AI for Business</h3><p>Northeastern University · Oct 2024</p></div><div class="card cert"><h3>Certificate of Completion</h3><p>Marketplace Simulations · Nov 2023</p></div><div class="card cert"><h3>Rapid Learning</h3><p>D’Amore-McKim School of Business · Sep 2023</p></div></div></section>
+
+<section id="contact" class="contact"><div class="card"><div class="label">Contact</div><h2>Let’s Talk</h2><p style="color:var(--muted);margin-top:-8px">Open to conversations about data, software and finance.</p>
+  <div class="btns"><a class="btn" href="mailto:chin.be@northeastern.edu">Email me</a><a class="btn" href="www.linkedin.com/in/bellalchin">LinkedIn</a><a class="btn" href="https://github.com/bellachin">GitHub</a></div></div></section>
+<footer>✦ Made under the stars · Bella · Boston, MA</footer>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
