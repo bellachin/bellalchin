@@ -261,7 +261,5 @@ export const contacts = [
   { id: 'email', label: 'Email', href: 'mailto:chin.be@northeastern.edu', copy: 'chin.be@northeastern.edu' },
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/bellalchin' },
   { id: 'github', label: 'GitHub', href: 'https://github.com/bellachin' },
-  // ADD YOUR PHONE NUMBER HERE ↓ as tel: plus country code and digits, no spaces,
-  // e.g. href: 'tel:+15551234567'. While href is empty, the phone icon stays hidden.
-  { id: 'phone', label: 'Phone', href: '' }
+  { id: 'phone', label: 'Phone', href: 'tel:+15168360146' }
 ];
