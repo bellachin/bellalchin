@@ -5,10 +5,11 @@ import './MoonLanyard.css';
 
 const Lanyard = lazy(() => import('../bits/Lanyard.jsx'));
 
-// TODO(photo): add public/photos/lanyard.jpg (portrait 3:4, at least 900 x 1200 px).
-// It is picked up automatically; until then the placeholder card is shown.
+// Lanyard card: public/photos/lanyard.jpg (portrait 3:4, 900 x 1200 px). To swap the photo,
+// replace that file. If it goes missing, the placeholder card is shown instead.
 const PHOTO = asset('photos/lanyard.jpg');
 const PLACEHOLDER = asset('photos/placeholder-lanyard.svg');
+const BACK = asset('photos/card-back.svg');
 
 function Moon({ blink }) {
   return (
@@ -212,7 +213,7 @@ export default function MoonLanyard() {
             <Suspense fallback={null}>
               <Lanyard
                 frontImage={image}
-                backImage={PLACEHOLDER}
+                backImage={BACK}
                 cardColor="#0c1338"
                 strapColor="#1d2a6e"
                 metal="gold"

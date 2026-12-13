@@ -22,10 +22,6 @@
   margin-top: 28px;
 }
 
-.edu-resume {
-  gap: 8px;
-}
-
 .edu-more {
   display: inline-block;
   font-family: var(--sans);

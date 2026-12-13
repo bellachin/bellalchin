@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Section from './Section.jsx';
+import ResumeRocket from './ResumeRocket.jsx';
 import { education, resume } from '../../data/site.js';
 import './Education.css';
 
@@ -41,14 +42,6 @@ export default function Education() {
             ))}
           </ul>
           <div className="edu-links">
-            {resumeUrl && (
-              <a className="btn btn-primary edu-resume" href={resumeUrl} download="Bella-Chin-Resume.pdf">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
-                </svg>
-                Download my resume
-              </a>
-            )}
             <Link className="edu-more draw-link" to="/about">
               More about me, off the resume
             </Link>
@@ -68,6 +61,7 @@ export default function Education() {
           </ul>
         </div>
       </div>
+      {resumeUrl && <ResumeRocket href={resumeUrl} />}
     </Section>
   );
 }

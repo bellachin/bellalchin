@@ -32,6 +32,6 @@ Deployed on Vercel, which detects Vite and builds on every push. `vercel.json` s
 
 | File | What it does |
 | --- | --- |
-| `public/photos/lanyard.jpg` | Photo on the lanyard card (portrait 3:4, about 900 × 1200, under 400 KB). |
-| `public/resume.pdf` | Adds a "Download my resume" button to Education once it exists. |
+| `public/photos/lanyard.jpg` | The lanyard card (portrait 3:4, 900 × 1200). Replace the file to change it. |
+| `public/resume.pdf` | Downloaded by the rocket in Education. Replace the file to update your resume. |
 | Phone in `src/data/site.js` | Set the `phone` contact's `href` to `tel:+1…` to add it to the Let's Talk loop. |
