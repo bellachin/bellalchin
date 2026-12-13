@@ -1,0 +1,65 @@
+.edu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.edu-main h3 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.edu-degree {
+  margin: 16px 0 20px;
+  color: var(--ink-soft);
+  max-width: 32em;
+}
+
+.edu-more {
+  display: inline-block;
+  margin-top: 28px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--gold);
+}
+
+.edu-sub {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.edu-sub + * {
+  margin-bottom: 28px;
+}
+
+.edu-courses {
+  color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.edu-clubs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.edu-clubs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.edu-clubs li .meta {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .edu {
+    grid-template-columns: 1fr;
+  }
+}

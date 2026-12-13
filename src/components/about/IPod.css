@@ -1,0 +1,219 @@
+.ipod-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.ipod {
+  width: min(300px, 100%);
+  padding: 18px 18px 26px;
+  border-radius: 38px;
+  background: linear-gradient(160deg, #f6f7fb 0%, #dfe2ea 55%, #c9cdd8 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 6px rgba(0, 0, 0, 0.12),
+    0 30px 60px -20px rgba(0, 0, 0, 0.7),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+  color: #1b2040;
+  font-family: var(--sans);
+}
+
+.ipod-screen {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e8f0fb;
+  border: 3px solid #2b3256;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.ipod-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 9px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background: linear-gradient(#fdfdff, #cfd6e4);
+  border-bottom: 1px solid #9aa3b8;
+}
+
+.ipod-count {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ipod-embed {
+  position: relative;
+  min-height: 80px;
+  background: #121212;
+}
+
+.ipod-embed iframe {
+  display: block;
+  border: 0;
+}
+
+.ipod-embed.is-empty iframe {
+  visibility: hidden;
+}
+
+.ipod-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #f3dc9b;
+  background: #121212;
+}
+
+.ipod-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.ipod-list button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.75rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ipod-list .is-current button {
+  background: linear-gradient(#5a8ee8, #2f62c6);
+  color: #fff;
+}
+
+.ipod-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ipod-artist {
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.ipod-scrub {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 4px 0;
+  color: #2b3256;
+}
+
+.ipod-time {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ipod-slider {
+  width: 100%;
+}
+
+/* click wheel */
+.wheel {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 18px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #ffffff, #e9ebf1 70%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.wheel-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: #8a90a6;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.wheel-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.wheel-btn:hover {
+  color: #2b3256;
+}
+
+.wheel-btn:active {
+  transform: scale(0.9);
+}
+
+.wheel-menu {
+  top: 10px;
+  left: 50%;
+  margin-left: -28px;
+}
+
+.wheel-play {
+  bottom: 10px;
+  left: 50%;
+  margin-left: -28px;
+}
+
+.wheel-prev {
+  left: 6px;
+  top: 50%;
+  margin-top: -22px;
+}
+
+.wheel-next {
+  right: 6px;
+  top: 50%;
+  margin-top: -22px;
+}
+
+.wheel-center {
+  position: absolute;
+  inset: 64px;
+  border-radius: 50%;
+  border: 1px solid #c3c8d4;
+  background: linear-gradient(#f4f5f8, #dfe2e9);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.wheel-center:active {
+  transform: scale(0.96);
+}
+
+.ipod-note {
+  max-width: 30em;
+  text-align: center;
+}

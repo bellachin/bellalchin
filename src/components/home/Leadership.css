@@ -1,0 +1,43 @@
+.lead-list {
+  display: grid;
+}
+
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(16px, 4vw, 56px);
+  padding: 28px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.lead:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lead h3 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.lead-note {
+  margin: 8px 0 0;
+  color: var(--gold);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.lead .tags {
+  margin-top: 12px;
+}
+
+.lead .bullets li:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .lead {
+    grid-template-columns: 1fr;
+  }
+}
