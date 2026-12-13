@@ -823,11 +823,17 @@ const Lanyard = ({
     };
 
     const frontMaterial = new THREE.MeshPhysicalMaterial({
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -4,
       map: frontTexture,
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
     const backMaterial = new THREE.MeshPhysicalMaterial({
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -4,
       map: backTexture,
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
@@ -927,7 +933,12 @@ const Lanyard = ({
       if (!f && viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
       const viewWidth = viewHeight * aspect;
       camera.aspect = aspect;
-      camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
+      const distance = viewHeight / 2 / Math.tan((FOV * Math.PI) / 360);
+      camera.position.set(0, 0, distance);
+      // Site patch: fit the depth range to the camera distance. With a large canvas the camera
+      // sits far back, and a fixed 0.1 near plane made the photo z-fight the card body.
+      camera.near = Math.max(0.1, distance * 0.3);
+      camera.far = distance * 3;
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
@@ -959,9 +970,9 @@ const Lanyard = ({
         bodyMesh.geometry = geometry.body;
         frontMesh.geometry = geometry.face;
         backMesh.geometry = geometry.face.clone();
-        frontMesh.position.z = THICKNESS / 2 + BEVEL + 0.0006;
+        frontMesh.position.z = THICKNESS / 2 + BEVEL + 0.0015;
         backMesh.rotation.y = Math.PI;
-        backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.0006);
+        backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.0015);
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = '';
       }

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { asset, useImageExists } from '../../hooks/useImageExists.js';
 import { hasWebGL, useFinePointer, useReducedMotion } from '../../hooks/useMedia.js';
+import { shoot } from '../../lib/shootingStar.js';
 import './MoonLanyard.css';
 
 const Lanyard = lazy(() => import('../bits/Lanyard.jsx'));
@@ -44,29 +45,6 @@ function Moon({ blink }) {
 }
 
 const STAR = 'M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z';
-
-// A streak across the upper sky, like the original site's shooting stars.
-function shoot() {
-  if (document.hidden) return;
-  const el = document.createElement('div');
-  el.className = 'shoot';
-  const x = Math.random() * window.innerWidth * 0.8;
-  const y = Math.random() * window.innerHeight * 0.45;
-  const ang = 20 + Math.random() * 20;
-  const dist = 380 + Math.random() * 320;
-  el.style.left = `${x}px`;
-  el.style.top = `${y}px`;
-  document.body.appendChild(el);
-  const a = el.animate(
-    [
-      { transform: `rotate(${ang}deg) translateX(0)`, opacity: 0 },
-      { opacity: 1, offset: 0.15 },
-      { transform: `rotate(${ang}deg) translateX(${dist}px)`, opacity: 0 }
-    ],
-    { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
-  );
-  a.onfinish = () => el.remove();
-}
 
 function burst(host) {
   if (!host) return;

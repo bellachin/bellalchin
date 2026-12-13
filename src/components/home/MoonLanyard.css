@@ -130,18 +130,7 @@
   filter: drop-shadow(0 0 6px rgba(243, 220, 155, 0.7));
 }
 
-.shoot {
-  position: fixed;
-  z-index: 0;
-  height: 2px;
-  width: 130px;
-  border-radius: 2px;
-  pointer-events: none;
-  transform-origin: left center;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9));
-  box-shadow: 0 0 10px 2px rgba(190, 210, 255, 0.6);
-  opacity: 0;
-}
+
 
 .moon-svg {
   position: relative;

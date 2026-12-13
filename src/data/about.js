@@ -75,5 +75,11 @@ export const offTheClock = {
     image: 'photos/beli.jpg',
     alt: 'Bella’s Beli profile: @snazzyhoes, top 5% worldwide, 359 restaurants been',
     caption: '359 restaurants and counting'
+  },
+  // Valorant rank history screenshot (public/photos/valorant-rank.jpg).
+  rank: {
+    image: 'photos/valorant-rank.jpg',
+    alt: 'Valorant ranked history for 2026: peak Diamond 2, with Diamond 1 and 2 every act',
+    caption: 'Peak Diamond 2, still climbing'
   }
 };

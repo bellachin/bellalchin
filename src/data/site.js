@@ -48,7 +48,8 @@ export const education = {
     ['GirlsWhoCode', 'Finance Chair'],
     ['PawHacks Hackathon', 'Design Co-Lead'],
     ['Rewriting the Code', 'Member · Jul 2025'],
-    ['Adobe Student Ambassador', 'Nov 2024 – Present']
+    ['Adobe Student Ambassador', 'Nov 2024 – Present'],
+    ['Team Aqua (Valorant)', 'Member']
   ]
 };
 
@@ -223,6 +224,14 @@ export const leadership = [
     points: [
       'Developed a SwiftUI iOS app that helps people with epilepsy and their caregivers manage seizure activity, track medications and monitor health metrics.'
     ]
+  },
+  {
+    name: 'Team Aqua',
+    when: 'Northeastern University · Member',
+    note: 'Valorant',
+    points: [
+      'Member of Team Aqua, Northeastern’s first Valorant team for marginalized genders.'
+    ]
   }
 ];
 
@@ -250,6 +259,7 @@ export const certs = [
   ['Databricks for Data Engineering', 'Databricks', ''],
   ['Databricks Fundamentals Accreditation', 'Databricks', ''],
   ['Intro to Distributed SQL & CockroachDB', 'Cockroach Labs', 'Jun 2025'],
+  ['Bloomberg Market Concepts', 'Bloomberg', ''],
   ['Bloomberg Spreadsheet Analysis', 'Bloomberg', 'May 2025'],
   ['Bloomberg Finance Fundamentals', 'Bloomberg', 'May 2025'],
   ['Leveraging AI for Business', 'Northeastern University', 'Oct 2024'],

@@ -29,7 +29,6 @@
   top: calc(var(--ship) / -4);
   width: var(--ship);
   height: calc(var(--ship) / 2);
-  cursor: pointer;
   animation: rocket-bob 3.2s ease-in-out infinite alternate;
 }
 
@@ -83,7 +82,6 @@
   font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
-  cursor: pointer;
   transition:
     background-color var(--dur-fast) ease,
     color var(--dur-fast) ease;

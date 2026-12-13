@@ -79,15 +79,23 @@ export default function About() {
               Back to my work
             </Link>
           </div>
-          {offTheClock.beli && (
-            <a className="beli-card" href={offTheClock.beli.href} target="_blank" rel="noreferrer" data-reveal="scale">
-              <img src={asset(offTheClock.beli.image)} alt={offTheClock.beli.alt} width="640" height="800" loading="lazy" />
-              <span className="beli-cap">
-                {offTheClock.beli.caption}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </span>
-            </a>
-          )}
+          <div className="off-cards">
+            {offTheClock.beli && (
+              <a className="beli-card" href={offTheClock.beli.href} target="_blank" rel="noreferrer">
+                <img src={asset(offTheClock.beli.image)} alt={offTheClock.beli.alt} width="640" height="800" loading="lazy" />
+                <span className="beli-cap">
+                  {offTheClock.beli.caption}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </span>
+              </a>
+            )}
+            {offTheClock.rank && (
+              <figure className="rank-card">
+                <img src={asset(offTheClock.rank.image)} alt={offTheClock.rank.alt} width="700" height="413" loading="lazy" />
+                <figcaption className="beli-cap">{offTheClock.rank.caption}</figcaption>
+              </figure>
+            )}
+          </div>
         </div>
       </section>
     </div>

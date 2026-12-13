@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Sky from './components/layout/Sky.jsx';
+import FunCursor from './components/layout/FunCursor.jsx';
 import Nav from './components/layout/Nav.jsx';
 import Footer from './components/layout/Footer.jsx';
 import Home from './pages/Home.jsx';
@@ -26,6 +27,7 @@ export default function App() {
   return (
     <>
       <Sky />
+      <FunCursor />
       <div className="app">
         <ScrollManager />
         <Nav />

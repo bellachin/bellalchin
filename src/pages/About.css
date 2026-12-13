@@ -100,16 +100,56 @@
 
 .off-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
 }
 
-/* Beli screenshot as a tilted phone card */
-.beli-card {
-  justify-self: center;
+/* Beli and Valorant screenshots as two overlapping tilted cards */
+.off-cards {
+  position: relative;
+  min-height: 640px;
+}
+
+.rank-card {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  z-index: 1;
+  width: min(360px, 64%);
+  margin: 0;
+  padding: 8px 8px 0;
+  border-radius: 20px;
+  background: #0b1030;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(170, 168, 255, 0.07);
+  rotate: -4deg;
+  transition:
+    rotate var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+
+.rank-card img {
   display: block;
-  width: min(300px, 100%);
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+}
+
+@media (hover: hover) {
+  .rank-card:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+    z-index: 3;
+  }
+}
+
+.beli-card {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: block;
+  width: min(270px, 62%);
   padding: 10px 10px 0;
   border-radius: 30px;
   background: #0b1030;
@@ -143,6 +183,7 @@
   .beli-card:hover {
     rotate: 0deg;
     translate: 0 -6px;
+    z-index: 3;
   }
 }
 
@@ -154,5 +195,20 @@
 @media (max-width: 760px) {
   .off-grid {
     grid-template-columns: 1fr;
+  }
+  .off-cards {
+    min-height: 0;
+    display: grid;
+    gap: 28px;
+    justify-items: center;
+  }
+  .beli-card,
+  .rank-card {
+    position: relative;
+    inset: auto;
+    width: min(300px, 100%);
+  }
+  .rank-card {
+    width: min(360px, 100%);
   }
 }
