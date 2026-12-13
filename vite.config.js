@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// GitHub Pages serves this repo at /bellalchin/. Set BASE=/ for a custom domain or user site.
+// Served from the domain root (Vercel, custom domains). The GitHub Pages workflow sets BASE=/bellalchin/.
 export default defineConfig({
-  base: process.env.BASE ?? '/bellalchin/',
+  base: process.env.BASE ?? '/',
   plugins: [react()],
   build: { chunkSizeWarningLimit: 700 }
 });

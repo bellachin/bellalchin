@@ -26,6 +26,7 @@ Each song in `src/data/about.js` takes a Spotify track link. Songs play through 
 
 ## Deploy
 
-Pushing to `main` builds and deploys to GitHub Pages via `.github/workflows/deploy.yml`.
-One-time setup: in the repo on GitHub, go to Settings → Pages and set Source to **GitHub Actions**.
-The site is served at `https://bellachin.github.io/bellalchin/`. For a custom domain, build with `BASE=/`.
+**Vercel** (recommended): import the repo; Vercel detects Vite. `vercel.json` sends `/about` and other routes to the app.
+
+**GitHub Pages** (optional): `.github/workflows/deploy.yml` builds with `BASE=/bellalchin/` and deploys on push to `main`.
+To use it, go to Settings → Pages and set Source to **GitHub Actions**. Delete the workflow if you only use Vercel.
