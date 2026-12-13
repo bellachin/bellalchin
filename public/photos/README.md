@@ -17,4 +17,4 @@ Add your photos here. The site picks them up on the next push; no code changes n
    { src: 'photos/gallery/01.jpg', caption: 'Boston, fall 2025', alt: 'Bella on the Charles River' },
    ```
 
-3. Commit and push to `main`. GitHub Pages rebuilds in about 2 minutes.
+3. Commit and push. Vercel rebuilds the site in a minute or two.
