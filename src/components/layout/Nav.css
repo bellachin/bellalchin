@@ -5,10 +5,12 @@
   padding-top: 18px;
 }
 
+/* Keyboard-only shortcut: fully hidden (not just pushed off the top, which could peek
+   out on overscroll or after a click), and shown only when reached with Tab. */
 .skip {
   position: absolute;
   left: 0;
-  top: -60px;
+  top: 8px;
   padding: 8px 14px;
   border-radius: 8px;
   background: var(--gold);
@@ -18,8 +20,15 @@
   z-index: 30;
 }
 
-.skip:focus {
-  top: 8px;
+.skip:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .nav {
