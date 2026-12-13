@@ -88,7 +88,10 @@ export default function Experience() {
             return (
               <li key={job.role + job.org} className={isOpen ? 'is-open' : ''}>
                 <button type="button" className="role-row" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)}>
-                  <span className="role-name">{job.role}</span>
+                  <span className="role-name">
+                    {job.role}
+                    {job.upcoming && <span className="role-badge">{job.upcoming}</span>}
+                  </span>
                   <span className="role-org">{job.org}</span>
                   <span className="meta">{job.when}</span>
                   <svg className="role-chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -102,6 +105,21 @@ export default function Experience() {
                       <li key={p}>{p}</li>
                     ))}
                   </ul>
+                  {job.tags && (
+                    <ul className="tags role-tags">
+                      {job.tags.map(t => (
+                        <li className="tag" key={t}>
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {job.link && (
+                    <a className="role-link draw-link" href={job.link.href} target="_blank" rel="noreferrer">
+                      {job.link.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
                 </div>
               </li>
             );

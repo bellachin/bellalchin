@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import ElasticSlider from '../bits/ElasticSlider.jsx';
 import { songs } from '../../data/about.js';
 import { asset } from '../../hooks/useImageExists.js';
 import { loadSpotifyApi, trackUri } from './spotify.js';
 import { useSpotifyArt } from './useSpotifyArt.js';
+import '@fontsource/silkscreen/latin-400.css';
+import '@fontsource/silkscreen/latin-700.css';
 import './OnRepeat.css';
 
 const fmt = ms => {
@@ -14,71 +15,72 @@ const fmt = ms => {
 const searchUrl = s => `https://open.spotify.com/search/${encodeURIComponent(`${s.title} ${s.artist}`)}`;
 const HEARTS_KEY = 'on-repeat-hearts';
 
-const I = {
-  share: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="6" cy="12" r="2.4" />
-      <circle cx="18" cy="6" r="2.4" />
-      <circle cx="18" cy="18" r="2.4" />
-      <path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8" fill="none" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  ),
-  prev: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  ),
-  next: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 6l7 6-7 6zM13 6l7 6-7 6z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  ),
-  play: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9 7l8 5-8 5z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  ),
-  pause: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9 7v10M15 7v10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  ),
-  heart: filled => (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
-        fill={filled ? 'currentColor' : 'none'}
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-    </svg>
-  ),
-  sparkle: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2c.6 5 3 8.4 10 10-7 1.6-9.4 5-10 10-.6-5-3-8.4-10-10 7-1.6 9.4-5 10-10z" fill="currentColor" />
-    </svg>
-  )
+// Pixel icons: '#' is the outline colour, 'o' the fill colour, '.' is empty.
+const GRIDS = {
+  prev: ['#...#...#', '#..##..##', '#.###.###', '#########', '#.###.###', '#..##..##', '#...#...#'],
+  next: ['#...#...#', '##..##..#', '###.###.#', '#########', '###.###.#', '##..##..#', '#...#...#'],
+  play: ['##.....', '#o##...', '#ooo##.', '#ooooo#', '#ooo##.', '#o##...', '##.....'],
+  pause: ['##...##', '##...##', '##...##', '##...##', '##...##', '##...##', '##...##'],
+  stop: ['#######', '#ooooo#', '#ooooo#', '#ooooo#', '#ooooo#', '#ooooo#', '#######'],
+  heart: ['.##.##.', '#oo#oo#', '#ooooo#', '.#ooo#.', '..#o#..', '...#...'],
+  heartOff: ['.##.##.', '#..#..#', '#.....#', '.#...#.', '..#.#..', '...#...'],
+  star: ['..#..', '..#..', '#####', '..#..', '..#..'],
+  menu: ['#######', '.......', '#######', '.......', '#######']
 };
 
-// Album art, or a drawn fallback tile while it loads or when a song has no link.
+function Px({ name, className = '' }) {
+  const rows = GRIDS[name];
+  const w = rows[0].length;
+  const h = rows.length;
+  const cells = [];
+  rows.forEach((row, y) =>
+    [...row].forEach((c, x) => {
+      if (c !== '.') cells.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" className={c === 'o' ? 'px-fill' : undefined} />);
+    })
+  );
+  return (
+    <svg className={`px-icon ${className}`} viewBox={`0 0 ${w} ${h}`} width={w * 3} height={h * 3} shapeRendering="crispEdges" aria-hidden="true">
+      {cells}
+    </svg>
+  );
+}
+
+// Fallback cover: a pixel crescent moon in a starry square, drawn once.
+const MOON_CELLS = (() => {
+  const out = [];
+  for (let y = 0; y < 20; y++)
+    for (let x = 0; x < 20; x++) {
+      const inMoon = (x - 9.5) ** 2 + (y - 10) ** 2 < 49;
+      const inBite = (x - 12.5) ** 2 + (y - 8) ** 2 < 36;
+      if (inMoon && !inBite) out.push([x, y, 'm']);
+    }
+  [[2, 2], [16, 3], [17, 15], [3, 16], [14, 18], [6, 1], [18, 9]].forEach(([x, y]) => out.push([x, y, 's']));
+  return out;
+})();
+
+function PixelMoon() {
+  return (
+    <svg className="px-moon" viewBox="0 0 20 20" shapeRendering="crispEdges" aria-hidden="true">
+      <rect width="20" height="20" fill="#1b1460" />
+      {MOON_CELLS.map(([x, y, t]) => (
+        <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={t === 'm' ? '#f0b7e8' : '#ffffff'} />
+      ))}
+    </svg>
+  );
+}
+
+// Album art, or the pixel moon while it loads or when a song has no link.
 function Art({ song, className = '' }) {
   const art = useSpotifyArt(song.spotify, song.art ? asset(song.art) : null);
+  return <span className={`art ${className}`}>{art ? <img src={art} alt="" loading="lazy" /> : <PixelMoon />}</span>;
+}
+
+function Dots() {
   return (
-    <span className={`art ${className}`}>
-      {art ? (
-        <img src={art} alt="" loading="lazy" />
-      ) : (
-        <span className="art-fallback" aria-hidden="true">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="46" r="20" fill="#f3dc9b" />
-            <circle cx="58" cy="40" r="18" fill="#5c6bb8" />
-            <circle cx="22" cy="24" r="1.6" fill="#fff" />
-            <circle cx="80" cy="70" r="1.4" fill="#fff" />
-            <circle cx="74" cy="22" r="1" fill="#fff" />
-          </svg>
-        </span>
-      )}
+    <span className="px-dots" aria-hidden="true">
+      <i />
+      <i />
+      <i />
     </span>
   );
 }
@@ -161,148 +163,173 @@ export default function OnRepeat() {
     if (i === index && uri) controllerRef.current?.togglePlay();
   };
   const go = dir => setIndex(i => (i + dir + songs.length) % songs.length);
-  const toggle = () => {
+  const play = () => {
     if (!uri) return window.open(searchUrl(song), '_blank', 'noopener');
-    controllerRef.current?.togglePlay();
+    const c = controllerRef.current;
+    if (!c) return flash('Player still loading');
+    if (!player.paused) return;
+    if (player.position && c.resume) c.resume();
+    else if (c.play) c.play();
+    else c.togglePlay();
   };
-  const share = async () => {
-    const url = song.spotify || searchUrl(song);
-    try {
-      if (navigator.share) await navigator.share({ title: `${song.title} · ${song.artist}`, url });
-      else {
-        await navigator.clipboard.writeText(url);
-        flash('Link copied');
-      }
-    } catch {
-      /* share cancelled */
-    }
+  const pause = () => {
+    const c = controllerRef.current;
+    if (c && !player.paused) (c.pause ? c.pause() : c.togglePlay());
+  };
+  const stop = () => {
+    const c = controllerRef.current;
+    if (!c) return;
+    if (!player.paused) (c.pause ? c.pause() : c.togglePlay());
+    c.seek(0);
+    setPlayer(p => ({ ...p, paused: true, position: 0 }));
+  };
+  const commitSeek = () => {
+    if (!scrubbing.current) return;
+    scrubbing.current = false;
+    const v = scrubVal;
+    setScrubVal(null);
+    if (v != null && player.duration) controllerRef.current?.seek(((v / 100) * player.duration) / 1000);
   };
   const toggleHeart = title => setHearts(h => (h.includes(title) ? h.filter(t => t !== title) : [...h, title]));
 
   const pct = player.duration ? (player.position / player.duration) * 100 : 0;
-  const liked = hearts.includes(song.title);
 
   return (
     <div className="on-repeat">
-      <div className="or-brand">
-        <h2 id="music-title">
-          <i className="or-spark">{I.sparkle}</i>On repeat
-        </h2>
-        <span aria-hidden="true">Bella Chin</span>
-      </div>
-
-      {/* now playing */}
-      <section className="or-card or-now" aria-label="Now playing" aria-live="polite">
-        <div className="or-now-info">
-          <div className="or-eyebrow">
-            <span>bella’s playlist</span>
-            <span className="or-rule" />
-          </div>
-          <div className="or-swap" key={song.title}>
-            <h3 className="or-title">{song.title}</h3>
-            <div className="or-meta">
-              <span>{song.artist}</span>
-              <span className="or-time">
-                {fmt(player.position)}
-                {player.duration ? ` / ${fmt(player.duration)}` : ''}
-              </span>
+      {/* now playing window */}
+      <section className="px-window" aria-labelledby="music-title">
+        <header className="px-bar">
+          <Dots />
+          <h2 id="music-title">On_repeat.app</h2>
+          <span className="px-owner" aria-hidden="true">
+            Bella
+            <Px name="menu" />
+          </span>
+        </header>
+        <div className="px-body">
+          <div className="px-now" aria-live="polite">
+            <div className="px-frame" key={`art-${song.title}`}>
+              <Art song={song} className="px-cover" />
             </div>
-          </div>
-          <ElasticSlider
-            className="or-slider"
-            value={scrubVal ?? pct}
-            maxValue={100}
-            thumb
-            thumbColor="#5c6bb8"
-            ariaLabel={`Seek in ${song.title}`}
-            disabled={!uri || !player.duration}
-            valuePosition="none"
-            thickness={3}
-            activeThickness={6}
-            maxStretch={30}
-            rangeColor="#5c6bb8"
-            trackColor="rgba(74, 31, 43, 0.22)"
-            onChange={v => {
-              scrubbing.current = true;
-              setScrubVal(v);
-            }}
-            onChangeEnd={v => {
-              scrubbing.current = false;
-              setScrubVal(null);
-              if (player.duration) controllerRef.current?.seek(((v / 100) * player.duration) / 1000);
-            }}
-          />
-          <div className="or-controls">
-            <button type="button" onClick={share} aria-label={`Share ${song.title}`}>
-              {I.share}
-            </button>
-            <button type="button" onClick={() => go(-1)} aria-label="Previous song">
-              {I.prev}
-            </button>
-            <button type="button" className="or-play" onClick={toggle} aria-label={!uri ? `Find ${song.title} on Spotify` : player.paused ? 'Play' : 'Pause'}>
-              {player.paused ? I.play : I.pause}
-            </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next song">
-              {I.next}
-            </button>
-            <button type="button" className={`or-heart${liked ? ' is-on' : ''}`} onClick={() => toggleHeart(song.title)} aria-pressed={liked} aria-label={`Love ${song.title}`}>
-              {I.heart(liked)}
-            </button>
-          </div>
-        </div>
-        <div className="or-now-art" key={`art-${song.title}`}>
-          <Art song={song} />
-        </div>
-        <div className={`or-embed${uri ? '' : ' is-empty'}`}>
-          <div ref={embedRef} />
-          {!uri && (
-            <a className="or-embed-note" href={searchUrl(song)} target="_blank" rel="noreferrer">
-              This one isn’t linked yet. Find it on Spotify
-            </a>
-          )}
-          {status === 'error' && uri && (
-            <a className="or-embed-note" href={song.spotify} target="_blank" rel="noreferrer">
-              Player unavailable. Open in Spotify
-            </a>
-          )}
-        </div>
-      </section>
-
-      {/* song list */}
-      <section className="or-card or-list" aria-label="Songs on repeat">
-        <ul>
-          {songs.map((s, i) => {
-            const on = hearts.includes(s.title);
-            const current = i === index;
-            return (
-              <li key={s.title} className={current ? 'is-current' : ''}>
-                <button type="button" className="or-song" onClick={() => choose(i)} aria-current={current ? 'true' : undefined}>
-                  <Art song={s} className="or-song-art" />
-                  <span className="or-song-text">
-                    <span className="or-song-title">{s.title}</span>
-                    <span className="or-song-artist">{s.artist}</span>
-                  </span>
-                  {current && !player.paused && (
-                    <span className="or-eq" aria-label="Playing">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                  )}
+            <div className="px-info">
+              <div className="px-swap" key={song.title}>
+                <h3 className="px-title">{song.title}</h3>
+                <p className="px-artist">{song.artist}</p>
+              </div>
+              <div className="px-seek">
+                <input
+                  type="range"
+                  className="px-range"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value={scrubVal ?? pct}
+                  style={{ '--pct': `${scrubVal ?? pct}%` }}
+                  disabled={!uri || !player.duration}
+                  aria-label={`Seek in ${song.title}`}
+                  aria-valuetext={`${fmt(player.position)} of ${fmt(player.duration)}`}
+                  onChange={e => {
+                    scrubbing.current = true;
+                    setScrubVal(Number(e.target.value));
+                  }}
+                  onPointerUp={commitSeek}
+                  onKeyUp={commitSeek}
+                  onBlur={commitSeek}
+                />
+                <span className="px-time">
+                  {fmt(player.position)}
+                  <span aria-hidden="true"> / </span>
+                  {fmt(player.duration)}
+                </span>
+              </div>
+              <div className="px-controls">
+                <button type="button" onClick={() => go(-1)} aria-label="Previous song">
+                  <Px name="prev" />
                 </button>
                 <button
                   type="button"
-                  className={`or-heart${on ? ' is-on' : ''}`}
-                  onClick={() => toggleHeart(s.title)}
-                  aria-pressed={on}
-                  aria-label={`Love ${s.title}`}
+                  className={!player.paused ? 'is-on' : ''}
+                  onClick={play}
+                  aria-label={uri ? 'Play' : `Find ${song.title} on Spotify`}
                 >
-                  {I.heart(on)}
+                  <Px name="play" />
                 </button>
-              </li>
-            );
-          })}
-        </ul>
+                <button type="button" className={player.paused && player.position ? 'is-on' : ''} onClick={pause} aria-label="Pause">
+                  <Px name="pause" />
+                </button>
+                <button type="button" onClick={stop} aria-label="Stop">
+                  <Px name="stop" />
+                </button>
+                <button type="button" onClick={() => go(1)} aria-label="Next song">
+                  <Px name="next" />
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className={`px-embed${uri ? '' : ' is-empty'}`}>
+            <div ref={embedRef} />
+            {!uri && (
+              <a className="px-embed-note" href={searchUrl(song)} target="_blank" rel="noreferrer">
+                Not linked yet. Find it on Spotify
+              </a>
+            )}
+            {status === 'error' && uri && (
+              <a className="px-embed-note" href={song.spotify} target="_blank" rel="noreferrer">
+                Player unavailable. Open in Spotify
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* playlist window */}
+      <section className="px-window px-playlist" aria-labelledby="playlist-title">
+        <header className="px-bar">
+          <Dots />
+          <h3 id="playlist-title">Top_6.txt</h3>
+          <span className="px-owner" aria-hidden="true">
+            <Px name="star" />
+            {songs.length} songs
+          </span>
+        </header>
+        <div className="px-body">
+          <ul className="px-list">
+            {songs.map((s, i) => {
+              const on = hearts.includes(s.title);
+              const current = i === index;
+              return (
+                <li key={s.title} className={current ? 'is-current' : ''}>
+                  <button type="button" className="px-song" onClick={() => choose(i)} aria-current={current ? 'true' : undefined}>
+                    <span className="px-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <Art song={s} className="px-song-art" />
+                    <span className="px-song-text">
+                      <span className="px-song-title">{s.title}</span>
+                      <span className="px-song-artist">{s.artist}</span>
+                    </span>
+                    {current && !player.paused && (
+                      <span className="px-eq" aria-label="Playing">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    className={`px-heart${on ? ' is-on' : ''}`}
+                    onClick={() => toggleHeart(s.title)}
+                    aria-pressed={on}
+                    aria-label={`Love ${s.title}`}
+                  >
+                    <Px name={on ? 'heart' : 'heartOff'} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
       <p className="or-note meta">

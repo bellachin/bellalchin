@@ -7,7 +7,7 @@ import './Skills.css';
 export default function Skills() {
   const [focus, setFocus] = useState(null);
   return (
-    <Section id="skills" title="What I work with" meta={`${skills.reduce((n, g) => n + g.items.length, 0)} tools`}>
+    <Section id="skills" title="What I Work With" meta={`${skills.reduce((n, g) => n + g.items.length, 0)} tools`}>
       <div className="skill-groups">
         {skills.map((g, gi) => (
           <div key={g.group} className="skill-group" data-reveal="fade" style={{ '--i': gi }}>

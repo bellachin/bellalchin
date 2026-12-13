@@ -41,3 +41,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.lead-blurb {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  max-width: 60ch;
+}

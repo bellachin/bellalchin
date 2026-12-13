@@ -85,8 +85,41 @@
   max-width: 68ch;
 }
 
-.tl-tags {
+.tl-card .tl-tags {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+}
+
+.role-body .role-tags {
+  margin-top: 22px;
+}
+
+.role-body .meta {
+  margin-bottom: 12px;
+}
+
+.role-link {
+  display: inline-block;
   margin-top: 18px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--gold);
+}
+
+.role-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(126, 240, 201, 0.4);
+  background: rgba(126, 240, 201, 0.08);
+  color: var(--mint);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: 2px;
+  white-space: nowrap;
 }
 
 .more-roles {

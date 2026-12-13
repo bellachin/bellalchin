@@ -27,3 +27,11 @@ Each song in `src/data/about.js` takes a Spotify track link. Songs play through 
 ## Deploy
 
 Deployed on Vercel, which detects Vite and builds on every push. `vercel.json` sends `/about` and other routes to the app.
+
+## Files to drop in
+
+| File | What it does |
+| --- | --- |
+| `public/photos/lanyard.jpg` | Photo on the lanyard card (portrait 3:4, about 900 × 1200, under 400 KB). |
+| `public/resume.pdf` | Adds a "Download my resume" button to Education once it exists. |
+| Phone in `src/data/site.js` | Set the `phone` contact's `href` to `tel:+1…` to add it to the Let's Talk loop. |

@@ -18,7 +18,7 @@ export default function About() {
             <span>About me,</span>
           </span>
           <span className="line">
-            <em>off the résumé.</em>
+            <em>off the resume.</em>
           </span>
         </h1>
         <div className="about-lines">
@@ -40,17 +40,13 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section page" aria-labelledby="music-title">
+      <section className="section page" aria-label="Music on repeat">
         <div data-reveal="scale">
           <OnRepeat />
         </div>
       </section>
 
-      <section className="section page" aria-labelledby="grad-title">
-        <div className="section-head" data-reveal="fade">
-          <h2 id="grad-title">Countdown to graduation</h2>
-          <span className="meta">Eastern Time</span>
-        </div>
+      <section className="section page about-grad" aria-label="Time until graduation">
         <div data-reveal>
           <Countdown />
         </div>
@@ -60,7 +56,22 @@ export default function About() {
         <div className="section-head" data-reveal="fade">
           <h2 id="off-title">Off the clock</h2>
         </div>
-        <p data-reveal>{offTheClock}</p>
+        <p className="off-lead" data-reveal>
+          {offTheClock.lead}
+        </p>
+        <ul className="off-list">
+          {offTheClock.items.map((item, i) => (
+            <li key={i} data-reveal style={{ '--i': i + 1 }}>
+              {item.text}
+              {item.link && (
+                <a className="draw-link" href={item.link.href} target="_blank" rel="noreferrer">
+                  {item.link.label}
+                </a>
+              )}
+              {item.after}
+            </li>
+          ))}
+        </ul>
         <Link className="btn" to="/#experience" data-reveal style={{ '--i': 1 }}>
           Back to my work
         </Link>

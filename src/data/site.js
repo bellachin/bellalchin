@@ -5,14 +5,18 @@ export const intro = {
   // Text Type cycles through these after the greeting.
   lines: [
     'I study computer science and finance at Northeastern.',
-    'I build data tools for investment teams.',
-    'I organize hackathons and help first-timers ship.',
-    'After hours, I play VALORANT and TFT.'
+    'I build tools for investment firms.',
+    'Currently a Data Science co-op at AEW Capital Management and looking for full-time roles for post-grad.',
+    'Upcoming Database Design Teaching Assistant for Spring 2027.',
+    'After hours, I eat lots of food and play lots of Valorant.'
   ],
   summary:
-    'Khoury College student with co-ops at AEW Capital Management, Bain Capital and Fidelity, turning messy financial data into tools people trust.',
+    'Khoury student with co-ops at AEW Capital Management, Bain Capital, and Fidelity, creating tools for financial firms.',
   facts: ['GPA 3.78', 'Class of 2027', 'Boston, MA']
 };
+
+// Resume download. Put the PDF at public/resume.pdf; the link appears once the file exists.
+export const resume = 'resume.pdf';
 
 export const education = {
   school: 'Northeastern University',
@@ -42,8 +46,8 @@ export const education = {
     ['ZOR!', 'Software Developer'],
     ['GirlsWhoCode', 'Finance Chair'],
     ['PawHacks Hackathon', 'Design Co-Lead'],
-    ['Rewriting the Code', ''],
-    ['Adobe Student Ambassador', '']
+    ['Rewriting the Code', 'Member · Jul 2025'],
+    ['Adobe Student Ambassador', 'Nov 2024 – Present']
   ]
 };
 
@@ -86,11 +90,11 @@ export const experience = [
     role: 'Teaching Assistant',
     org: 'Northeastern University',
     when: 'Sep 2024 – Apr 2026',
-    note: 'Khoury College · CS3200 Database Design (May–Jun 2025, Jan–Apr 2026) & CS1800 Discrete Structures (Sep–Dec 2024)',
+    upcoming: 'Returning Spring 2027',
+    note: 'Khoury College · CS3200 Database Design (May–Jun 2025, Jan–Apr 2026, upcoming Spring 2027) & CS1800 Discrete Structures (Sep–Dec 2024)',
     points: [
-      'Supported 100+ students in relational database design with MySQL, normalization, triggers, stored procedures and functions, and reviewed SQL and NoSQL projects.',
-      'Mentored 100+ students in discrete math through tutoring, weekly office hours and recitations.',
-      'Standardized grading rubrics for 100+ weekly submissions.'
+      'Mentored 100+ students in SQL & discrete mathematics, strengthening understanding of data modeling & logical reasoning.',
+      'Coordinated grading & rubric standardization for 100+ weekly submissions, improving turnaround grading efficiency.'
     ]
   },
   {
@@ -107,6 +111,7 @@ export const experience = [
     role: 'Student WordPress Developer',
     org: 'Northeastern Center for Transformative Action',
     when: 'Jan – Jun 2024',
+    link: { label: 'Visit the CTA site', href: 'https://millscta.sites.northeastern.edu/' },
     tags: ['WordPress'],
     points: [
       'Designed and launched a modernized site under the Northeastern domain, improving content organization and UX in line with university branding.',
@@ -140,6 +145,7 @@ export const projects = [
   {
     name: 'Suitable',
     when: 'Dec 2024',
+    repo: 'https://github.com/annahallx127/WASABI--Suitable',
     tags: ['Python', 'SQL', 'Flask', 'REST API', 'Streamlit'],
     points: [
       'Engineered role-based access control in a Streamlit app across 4 user roles.',
@@ -150,6 +156,7 @@ export const projects = [
   {
     name: 'Stocks Portfolio Manager',
     when: 'Jun 2024',
+    repo: 'https://github.com/bellachin/stocks-portfolio-manager',
     tags: ['Java', 'Java Swing', 'MVC', 'Alpha Vantage API'],
     points: [
       'Developed a Java GUI app using the MVC pattern with real-time stock data from the Alpha Vantage API.',
@@ -161,6 +168,7 @@ export const projects = [
     name: 'SecureHub',
     award: '2nd Place',
     when: 'Nov 2023',
+    repo: 'https://github.com/jyuenbeep/Start-Summit',
     tags: ['HTML/CSS', 'JavaScript', 'Bootstrap'],
     points: [
       'Built a responsive web app teaching Oakland residents online safety, with a password strength checker, cybersecurity quiz, data breach visualizations and a contact form.'
@@ -174,6 +182,8 @@ export const leadership = [
     name: 'Kaleidoscope',
     when: 'Khoury College · Sep 2025 – Present',
     note: 'Employer Connections & Community Events',
+    blurb:
+      'Connect Khoury student leaders with employers to mentor them and provide support in allowing their clubs to develop to their fullest potential.',
     points: [
       'Built a database of 50+ employer and alumni contacts to open up mentorship and sponsorship opportunities for student orgs.',
       'Ran semester networking mixers connecting 100+ students with tech and finance professionals.',
@@ -199,7 +209,7 @@ export const leadership = [
   },
   {
     name: 'Scout',
-    when: 'Khoury College · Junior Developer',
+    when: 'Khoury College · Junior Developer · Spring 2026',
     tags: ['TypeScript', 'React', 'CSS', 'Vite'],
     points: [
       'Developed a responsive landing page for TwoCents, a Gen-Z-focused fintech budgeting startup, to showcase app features, promote financial wellness and drive early user acquisition through waitlist integration.'
@@ -207,7 +217,7 @@ export const leadership = [
   },
   {
     name: 'ZOR!',
-    when: 'Khoury College · Software Developer',
+    when: 'Khoury College · Software Developer · Spring 2025',
     tags: ['SwiftUI', 'iOS'],
     points: [
       'Developed a SwiftUI iOS app that helps people with epilepsy and their caregivers manage seizure activity, track medications and monitor health metrics.'
@@ -250,5 +260,7 @@ export const certs = [
 export const contacts = [
   { id: 'email', label: 'Email', href: 'mailto:chin.be@northeastern.edu', copy: 'chin.be@northeastern.edu' },
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/bellalchin' },
-  { id: 'github', label: 'GitHub', href: 'https://github.com/bellachin' }
+  { id: 'github', label: 'GitHub', href: 'https://github.com/bellachin' },
+  // TODO(phone): put your number in `href` as tel:+1XXXXXXXXXX. Entries with an empty href are hidden.
+  { id: 'phone', label: 'Phone', href: '' }
 ];

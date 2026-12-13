@@ -102,3 +102,16 @@
 .proj-tags {
   margin-top: 18px;
 }
+
+.proj-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--gold);
+  position: relative;
+  z-index: 2;
+}
