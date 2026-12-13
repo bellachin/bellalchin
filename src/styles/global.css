@@ -122,57 +122,6 @@ img {
   pointer-events: none;
 }
 
-/* The old site's colours: a navy-to-indigo wash with a teal aurora band swaying across the top. */
-.sky-gradient {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(120% 70% at 85% 110%, rgba(59, 79, 168, 0.35), transparent 60%),
-    linear-gradient(180deg, #060a1f 0%, #0a1033 45%, #141c58 100%);
-}
-
-.aurora {
-  position: absolute;
-  pointer-events: none;
-  filter: blur(60px);
-  will-change: transform, opacity;
-}
-
-.aurora-a {
-  top: -10vh;
-  left: -10vw;
-  width: 75vw;
-  height: 60vh;
-  opacity: 0.42;
-  background: linear-gradient(110deg, transparent 10%, #2fe0b0 40%, #6a6bff 65%, transparent 90%);
-  animation: aurora-sway 14s ease-in-out infinite alternate;
-}
-
-.aurora-b {
-  top: 20vh;
-  right: -15vw;
-  width: 60vw;
-  height: 55vh;
-  opacity: 0.22;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #7a5cff, rgba(122, 92, 255, 0) 70%);
-  animation: aurora-drift 22s ease-in-out infinite alternate;
-}
-
-@keyframes aurora-sway {
-  to {
-    transform: translateX(25vw) skewX(-12deg);
-    opacity: 0.24;
-  }
-}
-
-@keyframes aurora-drift {
-  to {
-    transform: translate(-12vw, 10vh) scale(1.15);
-    opacity: 0.32;
-  }
-}
-
 .shoot {
   position: fixed;
   z-index: 0;
@@ -355,9 +304,6 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora {
-    animation: none !important;
-  }
 
   html {
     scroll-behavior: auto;

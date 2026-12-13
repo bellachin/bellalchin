@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import Galaxy from '../bits/Galaxy.jsx';
 import { hasWebGL, useMedia, useReducedMotion } from '../../hooks/useMedia.js';
-import { shoot } from '../../lib/shootingStar.js';
 
 // Interactive galaxy behind both pages. Stars drift away from the cursor on desktop.
 export default function Sky() {
@@ -15,23 +14,8 @@ export default function Sky() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  // Shooting stars every few seconds, as on the original site.
-  useEffect(() => {
-    if (reduced) return;
-    let t;
-    const loop = () => {
-      shoot();
-      t = setTimeout(loop, 2200 + Math.random() * 4200);
-    };
-    t = setTimeout(loop, 1200);
-    return () => clearTimeout(t);
-  }, [reduced]);
-
   return (
     <div className="sky-layer" aria-hidden="true">
-      <div className="sky-gradient" />
-      <div className="aurora aurora-a" />
-      <div className="aurora aurora-b" />
       <div className="sky-fallback" />
       {ready && (
         <Galaxy
