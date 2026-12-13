@@ -47,8 +47,58 @@ export default function FunCursor() {
         live--;
       };
     };
+    // Click: a burst of little stars plus a shooting star that streaks off from the pointer.
+    const onDown = e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      const { clientX: x, clientY: y } = e;
+      const n = 9;
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement('span');
+        s.className = 'cursor-spark';
+        const size = 9 + Math.random() * 8;
+        s.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;color:${COLORS[i % COLORS.length]}`;
+        document.body.appendChild(s);
+        const ang = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+        const d = 34 + Math.random() * 30;
+        const a = s.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 1 },
+            { opacity: 1, offset: 0.55 },
+            {
+              transform: `translate(calc(-50% + ${Math.cos(ang) * d}px), calc(-50% + ${Math.sin(ang) * d}px)) scale(1.1) rotate(160deg)`,
+              opacity: 0
+            }
+          ],
+          { duration: 850 + Math.random() * 300, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+        );
+        a.onfinish = () => s.remove();
+      }
+
+      const streak = document.createElement('span');
+      streak.className = 'cursor-shoot';
+      streak.style.left = `${x}px`;
+      streak.style.top = `${y}px`;
+      document.body.appendChild(streak);
+      // Head off up and away, toward whichever side has more room.
+      const right = x < window.innerWidth / 2;
+      const deg = right ? -(18 + Math.random() * 22) : -(180 - 18 - Math.random() * 22);
+      const dist = 320 + Math.random() * 200;
+      const b = streak.animate(
+        [
+          { transform: `rotate(${deg}deg) translateX(-150px)`, opacity: 0 },
+          { opacity: 1, offset: 0.1 },
+          { opacity: 1, offset: 0.6 },
+          { transform: `rotate(${deg}deg) translateX(${dist}px)`, opacity: 0 }
+        ],
+        { duration: 1000 + Math.random() * 300, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }
+      );
+      b.onfinish = () => streak.remove();
+    };
+
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
     return () => {
+      window.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       root.classList.remove('fun-cursor');
     };
