@@ -53,23 +53,6 @@
   margin-inline: auto;
 }
 
-.about-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 80px);
-  align-items: center;
-}
-
-.about-music-copy h2 {
-  font-size: clamp(2rem, 4.6vw, 3.25rem);
-  margin-bottom: 16px;
-}
-
-.about-music-copy p {
-  color: var(--ink-soft);
-  max-width: 30em;
-}
-
 .about-off p {
   max-width: 40em;
   color: var(--ink-soft);
@@ -78,9 +61,6 @@
 }
 
 @media (max-width: 860px) {
-  .about-split {
-    grid-template-columns: 1fr;
-  }
   .about-lines {
     margin-left: 0;
   }

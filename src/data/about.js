@@ -17,8 +17,10 @@ export const gallery = [];
 
 export const placeholderCaptions = ['Boston', 'PawHacks', 'Co-op life', 'Game night', 'Campus', 'Off the clock'];
 
-// Songs on repeat. Add a song with its Spotify track link to make it playable on the iPod.
+// Songs on repeat. Add a song with its Spotify track link to make it playable.
 // Songs without a link still show and open a Spotify search instead.
+// Album art comes from Spotify automatically. To use your own picture instead, add
+// `art: 'music/love-is-blind.jpg'` and put the image in public/music/ (square, at least 400 px).
 export const songs = [
   {
     title: 'Love Is Blind',

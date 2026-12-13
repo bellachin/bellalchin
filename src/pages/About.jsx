@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Gallery from '../components/about/Gallery.jsx';
-import IPod from '../components/about/IPod.jsx';
+import OnRepeat from '../components/about/OnRepeat.jsx';
 import Countdown from '../components/about/Countdown.jsx';
 import { aboutIntro, offTheClock } from '../data/about.js';
 import { useReveal } from '../hooks/useReveal.js';
@@ -40,16 +40,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section page about-split" aria-labelledby="music-title">
-        <div className="about-music-copy" data-reveal="left">
-          <h2 id="music-title">On repeat</h2>
-          <p>
-            What’s been playing on my walks to campus and late study nights. Pick a song on the screen, press the center button to
-            play, and drag the bar to skip ahead.
-          </p>
-        </div>
-        <div data-reveal="scale" style={{ '--i': 1 }}>
-          <IPod />
+      <section className="section page" aria-labelledby="music-title">
+        <div data-reveal="scale">
+          <OnRepeat />
         </div>
       </section>
 
