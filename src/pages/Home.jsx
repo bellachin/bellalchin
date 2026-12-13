@@ -6,6 +6,7 @@ import Leadership from '../components/home/Leadership.jsx';
 import Skills from '../components/home/Skills.jsx';
 import Certs from '../components/home/Certs.jsx';
 import Contact from '../components/home/Contact.jsx';
+import ResumeRocket from '../components/home/ResumeRocket.jsx';
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Skills />
       <Certs />
       <Contact />
+      <ResumeRocket />
     </>
   );
 }

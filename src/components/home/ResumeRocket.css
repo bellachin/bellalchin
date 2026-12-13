@@ -1,88 +1,56 @@
-.rocket-lane {
-  position: relative;
-  height: 150px;
-  margin-top: 40px;
-}
-
-/* a faint dashed flight path */
-.rocket-orbit {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 96px;
-  border-top: 1px dashed var(--hairline-strong);
-  opacity: 0.6;
-}
-
+/* The roaming resume rocket. JS moves .rocket (its centre sits on the translate point)
+   and turns .rocket-ship toward its heading. */
 .rocket {
-  --ship: 120px;
-  --cruise: 42s;
-  position: absolute;
-  top: 40px;
+  --ship: 96px;
+  position: fixed;
+  top: 0;
   left: 0;
-  width: var(--ship);
+  z-index: 15;
+  width: 0;
+  height: 0;
   color: var(--ink);
   text-decoration: none;
-  animation: rocket-cruise var(--cruise) linear infinite;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-out);
 }
 
-.rocket:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 6px;
-  border-radius: 12px;
+.rocket.is-shown {
+  opacity: 1;
 }
 
-/* slow trip across and back */
-@keyframes rocket-cruise {
-  0% {
-    left: 0;
-  }
-  48% {
-    left: calc(100% - var(--ship));
-  }
-  52% {
-    left: calc(100% - var(--ship));
-  }
-  100% {
-    left: 0;
-  }
-}
-
-.rocket-ship {
-  display: block;
-  width: var(--ship);
-  height: auto;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-  animation: rocket-turn var(--cruise) linear infinite;
-}
-
-/* nose points the way it is flying; a quick turn at each end */
-@keyframes rocket-turn {
-  0%,
-  48% {
-    transform: scaleX(1);
-  }
-  52%,
-  98% {
-    transform: scaleX(-1);
-  }
-  100% {
-    transform: scaleX(1);
-  }
+.rocket.is-shown > * {
+  pointer-events: auto;
 }
 
 .rocket-bob {
-  display: block;
+  position: absolute;
+  left: calc(var(--ship) / -2);
+  top: calc(var(--ship) / -4);
+  width: var(--ship);
+  height: calc(var(--ship) / 2);
+  cursor: pointer;
   animation: rocket-bob 3.2s ease-in-out infinite alternate;
 }
 
 @keyframes rocket-bob {
   from {
-    transform: translateY(-5px) rotate(-2deg);
+    translate: 0 -4px;
   }
   to {
-    transform: translateY(5px) rotate(2deg);
+    translate: 0 4px;
   }
+}
+
+.rocket-ship,
+.rocket-ship svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rocket-ship {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 
 .rocket-flame {
@@ -101,14 +69,10 @@
   }
 }
 
-.rocket-launch {
-  display: block;
-}
-
 .rocket-tip {
   position: absolute;
-  bottom: calc(100% + 6px);
-  left: 50%;
+  bottom: calc(var(--ship) / 4 + 12px);
+  left: 0;
   translate: -50% 0;
   padding: 5px 12px;
   border: 1px solid rgba(243, 220, 155, 0.45);
@@ -119,22 +83,15 @@
   font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
+  cursor: pointer;
   transition:
     background-color var(--dur-fast) ease,
     color var(--dur-fast) ease;
 }
 
-/* hovering stops the rocket so it is easy to click */
-.rocket:hover,
-.rocket:hover *,
-.rocket:focus-visible,
-.rocket:focus-visible * {
+.rocket:hover .rocket-bob,
+.rocket:focus-visible .rocket-bob {
   animation-play-state: paused;
-}
-
-.rocket:hover .rocket-flame,
-.rocket:focus-visible .rocket-flame {
-  animation-play-state: running;
 }
 
 @media (hover: hover) {
@@ -144,49 +101,33 @@
   }
 }
 
-.rocket.is-launching .rocket-launch {
-  animation: rocket-blast 2.6s var(--ease-in-out) both;
+.rocket:focus-visible {
+  outline: none;
 }
 
-@keyframes rocket-blast {
-  0% {
-    transform: none;
-  }
-  10% {
-    transform: translateY(4px);
-  }
-  45% {
-    transform: translate(40px, -320px) rotate(-60deg) scale(0.6);
-    opacity: 0;
-  }
-  70% {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-  100% {
-    transform: none;
-    opacity: 1;
-  }
+.rocket:focus-visible .rocket-tip {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rocket,
-  .rocket-ship,
-  .rocket-bob,
-  .rocket-flame {
-    animation: none;
-  }
+/* reduced motion: parked in the corner */
+.rocket.is-still {
+  top: auto;
+  left: auto;
+  right: calc(var(--ship) / 2 + 24px);
+  bottom: calc(var(--ship) / 4 + 24px);
+}
+
+.rocket.is-still .rocket-bob,
+.rocket.is-still .rocket-flame {
+  animation: none;
+}
+
+@media (max-width: 600px) {
   .rocket {
-    left: calc(50% - 60px);
+    --ship: 72px;
   }
-  .rocket.is-launching .rocket-launch {
-    animation: none;
-  }
-}
-
-@media (max-width: 560px) {
-  .rocket {
-    --ship: 96px;
-    --cruise: 30s;
+  .rocket-tip {
+    font-size: 0.75rem;
   }
 }

@@ -1,32 +1,9 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Section from './Section.jsx';
-import ResumeRocket from './ResumeRocket.jsx';
-import { education, resume } from '../../data/site.js';
+import { education } from '../../data/site.js';
 import './Education.css';
 
-// The resume link shows only once public/resume.pdf exists. A missing file is served as
-// the HTML app shell, so check the content type rather than the status code.
-function useResumeUrl() {
-  const [url, setUrl] = useState(null);
-  useEffect(() => {
-    if (!resume) return;
-    const href = import.meta.env.BASE_URL + resume;
-    let live = true;
-    fetch(href, { method: 'HEAD' })
-      .then(r => {
-        if (live && r.ok && (r.headers.get('content-type') || '').includes('pdf')) setUrl(href);
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, []);
-  return url;
-}
-
 export default function Education() {
-  const resumeUrl = useResumeUrl();
   return (
     <Section id="education" title="Education" meta={education.when}>
       <div className="edu">
@@ -61,7 +38,6 @@ export default function Education() {
           </ul>
         </div>
       </div>
-      {resumeUrl && <ResumeRocket href={resumeUrl} />}
     </Section>
   );
 }

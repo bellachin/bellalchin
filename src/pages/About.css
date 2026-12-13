@@ -97,3 +97,62 @@
     margin-left: 0;
   }
 }
+
+.off-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+/* Beli screenshot as a tilted phone card */
+.beli-card {
+  justify-self: center;
+  display: block;
+  width: min(300px, 100%);
+  padding: 10px 10px 0;
+  border-radius: 30px;
+  background: #0b1030;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(243, 220, 155, 0.06);
+  text-decoration: none;
+  rotate: 3deg;
+  transition:
+    rotate var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+
+.beli-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+.beli-cap {
+  display: block;
+  padding: 12px 4px 14px;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--gold);
+}
+
+@media (hover: hover) {
+  .beli-card:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+}
+
+.beli-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .off-grid {
+    grid-template-columns: 1fr;
+  }
+}

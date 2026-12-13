@@ -6,9 +6,10 @@ export const intro = {
   lines: [
     'I study computer science and finance at Northeastern.',
     'I build tools for investment firms.',
-    'Currently a Data Science co-op at AEW Capital Management and looking for full-time roles for post-grad.',
-    'Upcoming Database Design Teaching Assistant for Spring 2027.',
-    'After hours, I eat lots of food and play lots of Valorant.'
+    'Currently a Data Science co-op at AEW Capital Management.',
+    'Looking for full-time roles for post-grad.',
+    'Incoming Database Design Teaching Assistant for Spring 2027.',
+    'After hours, you can find me either sleeping, eating lots of food, or playing Valorant.'
   ],
   summary:
     'Khoury student with co-ops at AEW Capital Management, Bain Capital, and Fidelity, creating tools for financial firms.',
@@ -42,7 +43,7 @@ export const education = {
   ],
   clubs: [
     ['Scout', 'Junior Developer'],
-    ['Kaleidoscope', 'Community Events / Employer Connections'],
+    ['Kaleidoscope', 'Employer Connections Lead'],
     ['ZOR!', 'Software Developer'],
     ['GirlsWhoCode', 'Finance Chair'],
     ['PawHacks Hackathon', 'Design Co-Lead'],
@@ -181,7 +182,7 @@ export const leadership = [
   {
     name: 'Kaleidoscope',
     when: 'Khoury College · Sep 2025 – Present',
-    note: 'Employer Connections & Community Events',
+    note: 'Employer Connections Lead · Community Events',
     blurb:
       'Connect Khoury student leaders with employers to mentor them and provide support in allowing their clubs to develop to their fullest potential.',
     points: [

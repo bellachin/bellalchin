@@ -33,3 +33,10 @@
   height: auto;
   border-radius: 14px;
 }
+
+.gallery-row li .meta {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--gold);
+}

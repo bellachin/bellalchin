@@ -1,10 +1,9 @@
 // About Me page content. Edit this file to update photos, songs and copy.
 
-// DRAFT: rewrite in your own voice.
 export const aboutIntro = [
-  'I grew up loving both spreadsheets and sketchbooks, and I still can’t pick one.',
-  'Most days I’m somewhere between a SQL query and a Figma file, and most nights I’m queuing ranked with friends.',
-  'I care about building things that make people feel welcome: first-time hackers, new TAs, anyone opening a tool for the first time.'
+  'I grew up loving both technology and games, and I still can’t pick one.',
+  'Most days, I’m debugging code or figuring out what the data is telling me. Most nights, I’m queuing ranked with friends and questioning my teammates’ decisions.',
+  'I’m always looking for opportunities to learn, collaborate, and build something useful for either myself or my community.'
 ];
 
 // Carousel photos. To add one, put it in public/photos/gallery/ (JPG, under 400 KB,
@@ -69,5 +68,12 @@ export const offTheClock = {
   items: [
     { text: 'eating (check out my Beli ', link: { label: '@snazzyhoes', href: 'https://beliapp.co/profile/snazzyhoes' }, after: ')' },
     { text: 'playing Valorant for 5 years and still hardstuck Diamond' }
-  ]
+  ],
+  // Screenshot of the Beli profile shown beside the list (public/photos/beli.jpg).
+  beli: {
+    href: 'https://beliapp.co/profile/snazzyhoes',
+    image: 'photos/beli.jpg',
+    alt: 'Bella’s Beli profile: @snazzyhoes, top 5% worldwide, 359 restaurants been',
+    caption: '359 restaurants and counting'
+  }
 };

@@ -4,7 +4,7 @@ import './Leadership.css';
 
 export default function Leadership() {
   return (
-    <Section id="leadership" title="Community & Leadership" meta="Clubs I helped start and run">
+    <Section id="leadership" title="Community & Leadership" meta="Clubs & organizations I’ve been involved with">
       <div className="lead-list">
         {leadership.map((item, i) => (
           <article key={item.name} className="lead" data-reveal style={{ '--i': i % 2 }}>

@@ -264,18 +264,23 @@
 }
 
 /* the real Spotify player strip */
+/* Spotify draws a rounded card, so round the frame to match: 4px border + 12px inner radius. */
 .px-embed {
   position: relative;
   min-height: 80px;
   margin-top: 22px;
   border: var(--px-line) solid var(--px-navy);
+  border-radius: 16px;
   background: var(--px-navy);
   overflow: hidden;
+  isolation: isolate;
 }
 
 .px-embed iframe {
   display: block;
   border: 0;
+  border-radius: 12px;
+  color-scheme: normal;
 }
 
 .px-embed.is-empty iframe {

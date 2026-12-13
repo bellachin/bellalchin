@@ -4,6 +4,7 @@ import Gallery from '../components/about/Gallery.jsx';
 import OnRepeat from '../components/about/OnRepeat.jsx';
 import Countdown from '../components/about/Countdown.jsx';
 import { aboutIntro, offTheClock } from '../data/about.js';
+import { asset } from '../hooks/useImageExists.js';
 import { useReveal } from '../hooks/useReveal.js';
 import './About.css';
 
@@ -56,25 +57,38 @@ export default function About() {
         <div className="section-head" data-reveal="fade">
           <h2 id="off-title">Off the clock</h2>
         </div>
-        <p className="off-lead" data-reveal>
-          {offTheClock.lead}
-        </p>
-        <ul className="off-list">
-          {offTheClock.items.map((item, i) => (
-            <li key={i} data-reveal style={{ '--i': i + 1 }}>
-              {item.text}
-              {item.link && (
-                <a className="draw-link" href={item.link.href} target="_blank" rel="noreferrer">
-                  {item.link.label}
-                </a>
-              )}
-              {item.after}
-            </li>
-          ))}
-        </ul>
-        <Link className="btn" to="/#experience" data-reveal style={{ '--i': 1 }}>
-          Back to my work
-        </Link>
+        <div className="off-grid">
+          <div className="off-copy">
+            <p className="off-lead" data-reveal>
+              {offTheClock.lead}
+            </p>
+            <ul className="off-list">
+              {offTheClock.items.map((item, i) => (
+                <li key={i} data-reveal style={{ '--i': i + 1 }}>
+                  {item.text}
+                  {item.link && (
+                    <a className="draw-link" href={item.link.href} target="_blank" rel="noreferrer">
+                      {item.link.label}
+                    </a>
+                  )}
+                  {item.after}
+                </li>
+              ))}
+            </ul>
+            <Link className="btn" to="/#experience" data-reveal style={{ '--i': 1 }}>
+              Back to my work
+            </Link>
+          </div>
+          {offTheClock.beli && (
+            <a className="beli-card" href={offTheClock.beli.href} target="_blank" rel="noreferrer" data-reveal="scale">
+              <img src={asset(offTheClock.beli.image)} alt={offTheClock.beli.alt} width="640" height="800" loading="lazy" />
+              <span className="beli-cap">
+                {offTheClock.beli.caption}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+            </a>
+          )}
+        </div>
       </section>
     </div>
   );
