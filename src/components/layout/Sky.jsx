@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import Galaxy from '../bits/Galaxy.jsx';
+import Nebula from './Nebula.jsx';
+import Planets from './Planets.jsx';
 import { hasWebGL, useMedia, useReducedMotion } from '../../hooks/useMedia.js';
 
-// Interactive galaxy behind both pages. Stars drift away from the cursor on desktop.
+// Background for both pages, back to front: a painted nebula with a slowly turning spiral
+// galaxy, the interactive star field (stars drift away from the cursor on desktop), then planets.
 export default function Sky() {
   const reduced = useReducedMotion();
   const small = useMedia('(max-width: 760px)');
@@ -17,6 +20,7 @@ export default function Sky() {
   return (
     <div className="sky-layer" aria-hidden="true">
       <div className="sky-fallback" />
+      {ready && <Nebula still={reduced} scale={small ? 0.35 : 0.5} />}
       {ready && (
         <Galaxy
           className="sky-galaxy"
@@ -38,6 +42,7 @@ export default function Sky() {
           transparent
         />
       )}
+      <Planets still={reduced} />
     </div>
   );
 }

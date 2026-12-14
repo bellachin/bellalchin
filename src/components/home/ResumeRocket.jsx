@@ -46,24 +46,60 @@ const pickTarget = from => {
   return t;
 };
 
-const ROCKET = (
-  <svg viewBox="0 0 120 60" aria-hidden="true">
-    <g className="rocket-flame">
-      <path d="M22 30 L2 22 Q10 30 2 38 Z" fill="#f3dc9b" />
-      <path d="M22 30 L10 26 Q14 30 10 34 Z" fill="#ff9be0" />
+// A little ringed planet with a gold resume page tucked behind the ring.
+const PLANET = (
+  <svg viewBox="-60 -60 120 120" aria-hidden="true">
+    <defs>
+      <radialGradient id="rp-body" cx="0.32" cy="0.3" r="0.85">
+        <stop offset="0" stopColor="#d9d4ff" />
+        <stop offset="0.55" stopColor="#8d86f0" />
+        <stop offset="1" stopColor="#2c2f7c" />
+      </radialGradient>
+      <radialGradient id="rp-glow">
+        <stop offset="0.6" stopColor="#aaa8ff" stopOpacity="0.5" />
+        <stop offset="1" stopColor="#aaa8ff" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id="rp-shade" cx="0.28" cy="0.25" r="1">
+        <stop offset="0.5" stopColor="#060a1f" stopOpacity="0" />
+        <stop offset="1" stopColor="#060a1f" stopOpacity="0.75" />
+      </radialGradient>
+      <clipPath id="rp-clip">
+        <circle r="30" />
+      </clipPath>
+      <clipPath id="rp-front">
+        <rect x="-60" y="0" width="120" height="60" />
+      </clipPath>
+    </defs>
+    <circle r="46" fill="url(#rp-glow)" />
+    <ellipse rx="52" ry="11" fill="none" stroke="#f3dc9b" strokeOpacity="0.55" strokeWidth="4" transform="rotate(-18)" />
+    <circle r="30" fill="url(#rp-body)" />
+    <g clipPath="url(#rp-clip)">
+      <g className="rp-bands">
+        {[-16, -4, 8, 19].map((y, i) => (
+          <g key={y}>
+            <ellipse cx={-20 + i * 9} cy={y} rx="26" ry={2.4 + (i % 2) * 1.6} fill={i % 2 ? '#efeaff' : '#4b4cb8'} opacity="0.5" />
+            <ellipse cx={40 + i * 9} cy={y} rx="26" ry={2.4 + (i % 2) * 1.6} fill={i % 2 ? '#efeaff' : '#4b4cb8'} opacity="0.5" />
+            <ellipse cx={-80 + i * 9} cy={y} rx="26" ry={2.4 + (i % 2) * 1.6} fill={i % 2 ? '#efeaff' : '#4b4cb8'} opacity="0.5" />
+          </g>
+        ))}
+      </g>
+      <circle r="30" fill="url(#rp-shade)" />
     </g>
-    <path d="M36 21 L24 6 L50 18 Z" fill="#aaa8ff" />
-    <path d="M36 39 L24 54 L50 42 Z" fill="#aaa8ff" />
-    <path d="M20 30 C30 13 72 12 102 30 C72 48 30 47 20 30 Z" fill="#e9eeff" />
-    <path d="M86 21.5 C94 24.5 99 27.5 102 30 C99 32.5 94 35.5 86 38.5 C88.5 33 88.5 27 86 21.5 Z" fill="#f3dc9b" />
-    <path d="M20 30 C24 25 28 22 32 20.5 L32 39.5 C28 38 24 35 20 30 Z" fill="#c7cdf0" />
-    <circle cx="62" cy="30" r="7.5" fill="#1d2a6e" stroke="#f3dc9b" strokeWidth="2.5" />
-    <circle cx="59.5" cy="27.5" r="2" fill="#e9eeff" opacity=".8" />
+    <ellipse
+      rx="52"
+      ry="11"
+      fill="none"
+      stroke="#f3dc9b"
+      strokeWidth="4"
+      transform="rotate(-18)"
+      clipPath="url(#rp-front)"
+    />
+    <circle cx="44" cy="-18" r="5" fill="#f3dc9b" className="rp-moonlet" />
   </svg>
 );
 
-// A rocket that wanders slowly around the page once you scroll past the hero.
-// Hover to stop it; click to download the resume and send it off. It flies back in later.
+// A little planet that wanders slowly around the page once you scroll past the hero.
+// Hover to stop it; click to download the resume and it zips off into the distance, then drifts back.
 export default function ResumeRocket() {
   const href = useResumeUrl();
   const reduced = useReducedMotion();
@@ -92,15 +128,16 @@ export default function ResumeRocket() {
     const pos = { x: b.x1, y: b.y1 };
     const vel = { x: -SPEED, y: -SPEED * 0.4 };
     let target = pickTarget(pos);
-    let angle = Math.atan2(vel.y, vel.x);
     let last = performance.now();
     let raf = 0;
     let away = 0;
+    let shrink = 1;
 
     const draw = () => {
       el.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-      // Nose follows the heading; flip vertically when flying left so it is never upside down.
-      ship.style.transform = `rotate(${angle}rad) scaleY(${Math.cos(angle) < 0 ? -1 : 1})`;
+      // The planet leans a little into its drift; while launching it shrinks away into the distance.
+      const lean = Math.max(-1, Math.min(1, vel.x / SPEED)) * 10;
+      ship.style.transform = `rotate(${lean}deg) scale(${shrink})`;
     };
 
     const tick = now => {
@@ -109,11 +146,11 @@ export default function ResumeRocket() {
       if (s.launch) {
         // Blast off upward, wait off screen, then fly back in from a side.
         if (s.launch === 1) {
-          vel.y -= 1400 * dt;
+          vel.y -= 900 * dt;
           vel.x *= 0.96;
+          shrink = Math.max(0.15, shrink - dt * 1.4);
           pos.x += vel.x * dt;
           pos.y += vel.y * dt;
-          angle = Math.atan2(vel.y, vel.x);
           if (pos.y < -120) {
             s.launch = 2;
             away = now;
@@ -125,6 +162,7 @@ export default function ResumeRocket() {
           pos.y = rand(bb.y0, bb.y1);
           vel.x = left ? SPEED * 2 : -SPEED * 2;
           vel.y = 0;
+          shrink = 1;
           target = pickTarget({ x: left ? bb.x0 : bb.x1, y: pos.y });
           s.launch = 0;
         }
@@ -137,11 +175,6 @@ export default function ResumeRocket() {
         vel.y += ((dy / d) * SPEED - vel.y) * k;
         pos.x += vel.x * dt;
         pos.y += vel.y * dt;
-        // Smooth the nose so turns look like banking, not snapping.
-        const want = Math.atan2(vel.y, vel.x);
-        let diff = want - angle;
-        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
-        angle += diff * Math.min(1, dt * 3);
         if (d < 70) target = pickTarget(pos);
       }
       draw();
@@ -191,11 +224,11 @@ export default function ResumeRocket() {
       aria-hidden={shown ? undefined : true}
     >
       <span className="rocket-tip" aria-hidden="true">
-        {launched ? 'Resume launched!' : 'Click me for my resume'}
+        {launched ? 'Resume on its way!' : 'Click me for my resume'}
       </span>
       <span className="rocket-bob">
         <span className="rocket-ship" ref={shipRef}>
-          {ROCKET}
+          {PLANET}
         </span>
       </span>
     </a>,

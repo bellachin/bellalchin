@@ -1,7 +1,7 @@
-/* The roaming resume rocket. JS moves .rocket (its centre sits on the translate point)
-   and turns .rocket-ship toward its heading. */
+/* The roaming resume planet. JS moves .rocket (its centre sits on the translate point)
+   and leans/shrinks .rocket-ship. */
 .rocket {
-  --ship: 96px;
+  --ship: 92px;
   position: fixed;
   top: 0;
   left: 0;
@@ -26,9 +26,9 @@
 .rocket-bob {
   position: absolute;
   left: calc(var(--ship) / -2);
-  top: calc(var(--ship) / -4);
+  top: calc(var(--ship) / -2);
   width: var(--ship);
-  height: calc(var(--ship) / 2);
+  height: var(--ship);
   animation: rocket-bob 3.2s ease-in-out infinite alternate;
 }
 
@@ -52,25 +52,30 @@
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 
-.rocket-flame {
-  transform-box: fill-box;
-  transform-origin: right center;
-  animation: rocket-flame 160ms ease-in-out infinite alternate;
+.rp-bands {
+  animation: rp-turn 14s linear infinite;
 }
 
-@keyframes rocket-flame {
-  from {
-    transform: scaleX(0.7);
-    opacity: 0.8;
-  }
+@keyframes rp-turn {
   to {
-    transform: scaleX(1.15);
+    transform: translateX(60px);
+  }
+}
+
+.rp-moonlet {
+  transform-origin: 0 0;
+  animation: rp-orbit 9s linear infinite;
+}
+
+@keyframes rp-orbit {
+  to {
+    transform: rotate(360deg);
   }
 }
 
 .rocket-tip {
   position: absolute;
-  bottom: calc(var(--ship) / 4 + 12px);
+  bottom: calc(var(--ship) / 2 - 4px);
   left: 0;
   translate: -50% 0;
   padding: 5px 12px;
@@ -113,17 +118,18 @@
   top: auto;
   left: auto;
   right: calc(var(--ship) / 2 + 24px);
-  bottom: calc(var(--ship) / 4 + 24px);
+  bottom: calc(var(--ship) / 2 + 24px);
 }
 
 .rocket.is-still .rocket-bob,
-.rocket.is-still .rocket-flame {
+.rocket.is-still .rp-bands,
+.rocket.is-still .rp-moonlet {
   animation: none;
 }
 
 @media (max-width: 600px) {
   .rocket {
-    --ship: 72px;
+    --ship: 70px;
   }
   .rocket-tip {
     font-size: 0.75rem;
