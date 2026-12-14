@@ -9,10 +9,10 @@ export const aboutIntro = [
 // Carousel photos. To add one, put it in public/photos/gallery/ (JPG, under 400 KB,
 // about 1200 px on the long side) and add a line below. `src` has no leading slash.
 export const gallery = [
-  { src: 'photos/gallery/01.jpg', caption: 'mt. fuji from trip to japan', alt: 'Mount Fuji behind a pagoda in Japan' },
+  { src: 'photos/gallery/01.jpg', caption: 'mt. fuji from japan trip', alt: 'Mount Fuji behind a pagoda in Japan' },
   { src: 'photos/gallery/02.jpg', caption: 'bts concert', alt: 'A BTS concert stage lit up in a packed stadium' },
   { src: 'photos/gallery/03.jpg', caption: 'stars from cape cod', alt: 'Stars over Cape Cod at night' },
-  { src: 'photos/gallery/04.jpg', caption: 'some aqua valorant gaming', alt: 'A VALORANT scoreboard from game night' },
+  { src: 'photos/gallery/04.jpg', caption: 'valorant gaming', alt: 'A VALORANT scoreboard from game night' },
   { src: 'photos/gallery/05.jpg', caption: 'chitown', alt: 'Bella taking a selfie at the Bean in Chicago' },
   { src: 'photos/gallery/06.jpg', caption: 'recent  eats', alt: 'A tuna poke bowl' },
   { src: 'photos/gallery/07.jpg', caption: 'life @ co-op', alt: 'Bella and co-op friends under a neon sign' },
