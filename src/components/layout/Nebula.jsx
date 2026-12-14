@@ -51,7 +51,7 @@ void main() {
   col *= 1.0 - 0.35 * smoothstep(0.55, 0.8, fbm(q * 2.3 - w));
 
   // spiral galaxy, upper right, tilted and slowly turning
-  vec2 g = uv - vec2(0.38, 0.1);
+  vec2 g = uv - vec2(0.58, 0.16);
   g = rot(-0.55) * g;
   g.y *= 1.9;
   g *= 0.8;
@@ -61,8 +61,8 @@ void main() {
   float disk = exp(-r * 2.4);
   float spiral = pow(arms, 2.5) * disk * (0.55 + 0.6 * fbm(g * 9.0 + t * 0.02));
   vec3 armCol = mix(vec3(0.55, 0.5, 1.0), vec3(0.95, 0.7, 0.95), exp(-r * 6.0));
-  col += armCol * spiral * 0.95;
-  col += vec3(1.0, 0.9, 0.97) * exp(-r * 11.0) * 1.0;   // bright core
+  col += armCol * spiral * 0.6;
+  col += vec3(1.0, 0.9, 0.97) * exp(-r * 12.0) * 0.55;  // core
   col += vec3(0.62, 0.55, 1.0) * exp(-r * 3.5) * 0.18;   // halo
 
   // vignette keeps the edges dark so text stays readable

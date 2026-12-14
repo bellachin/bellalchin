@@ -13,11 +13,11 @@
 
 /* large planet rising from the bottom-right corner */
 .planet-big {
-  right: -16vmin;
-  bottom: -26vmin;
+  right: -22vmin;
+  bottom: -32vmin;
   width: 62vmin;
   height: 62vmin;
-  opacity: 0.8;
+  opacity: 0.55;
   transform: translateY(calc(var(--sp, 0) * -70px)) rotate(-8deg);
 }
 
