@@ -1,0 +1,214 @@
+.about-intro {
+  padding-top: clamp(56px, 10vw, 120px);
+}
+
+.about-title {
+  font-size: clamp(3rem, 8vw, 5.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.about-title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.about-title .line > * {
+  display: inline-block;
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+
+.about-title .line:nth-child(1) > * {
+  animation-delay: 200ms;
+}
+
+.about-title .line:nth-child(2) > * {
+  animation-delay: 280ms;
+}
+
+.about-title em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.about-lines {
+  display: grid;
+  gap: 14px;
+  max-width: 38em;
+  margin-top: 36px;
+  margin-left: auto;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+}
+
+.page-wide {
+  width: min(1400px, 100%);
+  margin-inline: auto;
+}
+
+.about-off .off-lead {
+  max-width: 40em;
+  color: var(--ink);
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+.off-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: grid;
+  gap: 10px;
+  max-width: 40em;
+}
+
+.off-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.off-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(243, 220, 155, 0.6);
+}
+
+.off-list a {
+  color: var(--gold);
+}
+
+@media (max-width: 860px) {
+  .about-lines {
+    margin-left: 0;
+  }
+}
+
+.off-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+/* Beli and Valorant screenshots as two overlapping tilted cards */
+.off-cards {
+  position: relative;
+  min-height: 640px;
+}
+
+.rank-card {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  z-index: 1;
+  width: min(360px, 64%);
+  margin: 0;
+  padding: 8px 8px 0;
+  border-radius: 20px;
+  background: #0b1030;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(170, 168, 255, 0.07);
+  rotate: -4deg;
+  transition:
+    rotate var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+
+.rank-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+}
+
+@media (hover: hover) {
+  .rank-card:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+    z-index: 3;
+  }
+}
+
+.beli-card {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: block;
+  width: min(270px, 62%);
+  padding: 10px 10px 0;
+  border-radius: 30px;
+  background: #0b1030;
+  border: 1px solid var(--hairline-strong);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(243, 220, 155, 0.06);
+  text-decoration: none;
+  rotate: 3deg;
+  transition:
+    rotate var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+
+.beli-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+.beli-cap {
+  display: block;
+  padding: 12px 4px 14px;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+  color: var(--gold);
+}
+
+@media (hover: hover) {
+  .beli-card:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+    z-index: 3;
+  }
+}
+
+.beli-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .off-grid {
+    grid-template-columns: 1fr;
+  }
+  .off-cards {
+    min-height: 0;
+    display: grid;
+    gap: 28px;
+    justify-items: center;
+  }
+  .beli-card,
+  .rank-card {
+    position: relative;
+    inset: auto;
+    width: min(300px, 100%);
+  }
+  .rank-card {
+    width: min(360px, 100%);
+  }
+}

@@ -1,0 +1,117 @@
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  perspective: 1100px;
+}
+
+.proj {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) ease;
+}
+
+.js .proj[data-reveal].is-in {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.proj.can-tilt:hover {
+  transition: transform 90ms linear, border-color var(--dur-fast) ease;
+  border-color: var(--hairline-strong);
+}
+
+/* moving highlight that follows the cursor */
+.proj::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(243, 220, 155, 0.1), transparent 45%);
+  transition: opacity var(--dur-base) ease;
+}
+
+.proj.can-tilt:hover::after {
+  opacity: 1;
+}
+
+.constellation {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 104px;
+  height: 84px;
+  overflow: visible;
+}
+
+.constellation path {
+  fill: none;
+  stroke: rgba(243, 220, 155, 0.35);
+  stroke-width: 0.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1400ms var(--ease-out) 300ms;
+}
+
+.constellation circle {
+  fill: var(--gold);
+  opacity: 0;
+  transition: opacity 400ms ease;
+  transition-delay: calc(300ms + var(--i) * 180ms);
+}
+
+.is-in .constellation path {
+  stroke-dashoffset: 0;
+}
+
+.is-in .constellation circle {
+  opacity: 0.9;
+}
+
+.proj-body {
+  position: relative;
+  padding: 28px;
+}
+
+.proj-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 76px;
+}
+
+.proj-award {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(126, 240, 201, 0.14);
+  color: var(--mint);
+}
+
+.proj h3 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.proj-tags {
+  margin-top: 18px;
+}
+
+.proj-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--gold);
+  position: relative;
+  z-index: 2;
+}

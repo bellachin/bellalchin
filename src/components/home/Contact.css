@@ -1,0 +1,56 @@
+.contact {
+  text-align: center;
+}
+
+.contact-head h2 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  letter-spacing: -0.02em;
+}
+
+.contact-head p {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.contact-email {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 0 0 2px;
+  border: 0;
+  background-color: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.contact-loop {
+  margin-top: 56px;
+  color: var(--ink);
+}
+
+.contact-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.contact-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.contact-loop .logoloop__label {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.contact-loop a:hover,
+.contact-loop a:focus-visible {
+  color: var(--gold);
+}

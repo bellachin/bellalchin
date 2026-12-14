@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121a4a"/>
+      <stop offset="1" stop-color="#26357f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <g fill="#fff" opacity=".75">
+    <circle cx="110" cy="140" r="2.4"/><circle cx="660" cy="210" r="1.8"/><circle cx="580" cy="90" r="1.4"/>
+    <circle cx="170" cy="620" r="1.6"/><circle cx="700" cy="560" r="2.2"/><circle cx="90" cy="380" r="1.4"/>
+    <circle cx="420" cy="820" r="1.6"/><circle cx="640" cy="880" r="1.2"/>
+  </g>
+  <rect x="290" y="420" width="220" height="160" rx="18" fill="none" stroke="#f3dc9b" stroke-opacity=".7" stroke-width="5"/>
+  <circle cx="400" cy="500" r="44" fill="none" stroke="#f3dc9b" stroke-opacity=".7" stroke-width="5"/>
+  <rect x="330" y="400" width="60" height="24" rx="6" fill="#f3dc9b" fill-opacity=".7"/>
+  <text x="400" y="660" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#f3dc9b">photo coming soon</text>
+</svg>

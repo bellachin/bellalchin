@@ -1,0 +1,66 @@
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px clamp(28px, 5vw, 72px);
+}
+
+.skill-group h3 {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: rgba(10, 15, 44, 0.6);
+  font-size: 0.9375rem;
+  transition:
+    opacity var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+/* cascade in when the group reveals */
+.js .skill-group .pill {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out),
+    border-color var(--dur-fast) ease;
+  transition-delay: calc(var(--j) * 25ms);
+}
+
+.js .skill-group.is-in .pill {
+  opacity: 1;
+  transform: none;
+}
+
+.js .skill-group.is-in .pills.has-focus .pill {
+  opacity: 0.35;
+  transition-delay: 0ms;
+}
+
+.js .skill-group.is-in .pills.has-focus .pill.is-focus {
+  opacity: 1;
+  border-color: rgba(243, 220, 155, 0.6);
+  color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .skill-groups {
+    grid-template-columns: 1fr;
+  }
+}

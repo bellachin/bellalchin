@@ -1,0 +1,261 @@
+.moon-lanyard {
+  height: clamp(480px, 70vh, 640px);
+}
+
+.moon-col {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  animation: moon-rise 900ms var(--ease-out) 250ms both;
+}
+
+/* Live lanyard: the column only holds the moon; the card lives on the wide stage below. */
+.moon-lanyard.is-live .moon-col {
+  pointer-events: none;
+}
+
+@keyframes moon-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.moon-wrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 200px;
+  margin-left: -100px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* The moon is a toggle: hover or click wakes the nebula, the glow and the cat. */
+.moon-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moon-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -18px;
+}
+
+.moon-neb {
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.4) rotate(0deg);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(255, 110, 200, 0.75), transparent 42%),
+    radial-gradient(circle at 72% 30%, rgba(126, 240, 201, 0.6), transparent 40%),
+    radial-gradient(circle at 60% 78%, rgba(125, 110, 255, 0.85), transparent 46%),
+    radial-gradient(circle at 25% 75%, rgba(70, 140, 255, 0.65), transparent 40%),
+    radial-gradient(1.5px 1.5px at 20% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 80% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 12%, #fff, transparent);
+  -webkit-mask: radial-gradient(circle, #000 28%, transparent 70%);
+  mask: radial-gradient(circle, #000 28%, transparent 70%);
+  filter: blur(4px);
+}
+
+.moon-btn.is-on .moon-neb {
+  opacity: 1;
+  transform: scale(1) rotate(160deg);
+  animation: neb-spin 40s linear 0.9s infinite;
+}
+
+@media (hover: hover) {
+  .moon-btn:hover .moon-neb {
+    opacity: 1;
+    transform: scale(1) rotate(160deg);
+    animation: neb-spin 40s linear 0.9s infinite;
+  }
+  .moon-btn:hover .moon-svg {
+    filter: drop-shadow(0 0 26px rgba(255, 235, 170, 0.8));
+  }
+  .moon-btn:hover .cat-eyes ellipse {
+    fill: var(--mint);
+  }
+}
+
+@keyframes neb-spin {
+  from {
+    transform: scale(1) rotate(160deg);
+  }
+  to {
+    transform: scale(1) rotate(520deg);
+  }
+}
+
+.moon-btn.is-on .moon-svg {
+  filter: drop-shadow(0 0 26px rgba(255, 235, 170, 0.8));
+}
+
+.moon-btn.is-on .cat-eyes ellipse {
+  fill: var(--mint);
+}
+
+.spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+  pointer-events: none;
+}
+
+.spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  filter: drop-shadow(0 0 6px rgba(243, 220, 155, 0.7));
+}
+
+
+
+.moon-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: moon-float 7s ease-in-out infinite;
+  transition: filter 500ms var(--ease-out);
+}
+
+@keyframes moon-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.moon-halo {
+  animation: halo-bloom 1400ms var(--ease-out) 500ms both;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes halo-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.cat-eyes ellipse {
+  fill: #fff;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 120ms var(--ease-out),
+    fill 400ms ease;
+}
+
+.moon-svg.is-blinking .cat-eyes ellipse {
+  transform: scaleY(0.1);
+}
+
+.lanyard-stage {
+  position: absolute;
+  inset: 150px 0 0;
+  z-index: 1;
+}
+
+/* Wide stage: covers the whole hero (and a band above it) so a dragged card never clips.
+   The canvas only takes the pointer while it is over the card. */
+.lanyard-stage.is-wide {
+  inset: -120px -22px -40px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* fallback card for touch, reduced motion and no-WebGL */
+.static-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(220px, 56%);
+  margin-left: calc(min(220px, 56%) / -2);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% -40px;
+}
+
+.static-strap {
+  display: block;
+  width: 14px;
+  height: 64px;
+  margin: 0 auto;
+  background: #1d2a6e;
+  border-radius: 0 0 4px 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.static-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.static-card.is-swinging {
+  animation: swing 1400ms var(--ease-out);
+}
+
+@keyframes swing {
+  20% {
+    transform: rotate(7deg);
+  }
+  45% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(2deg);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-neb,
+  .moon-btn.is-on .moon-neb {
+    animation: none !important;
+    transition: opacity 200ms ease;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 860px) {
+  .moon-lanyard {
+    height: 470px;
+  }
+  .moon-wrap {
+    width: 160px;
+    margin-left: -80px;
+  }
+  .lanyard-stage {
+    inset: 118px 0 0;
+  }
+}

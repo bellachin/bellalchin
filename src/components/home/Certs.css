@@ -1,0 +1,37 @@
+.cert-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 280px);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline-strong) transparent;
+  mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+
+.cert {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 150px;
+  padding: 20px;
+  transition: border-color var(--dur-fast) ease;
+}
+
+@media (hover: hover) {
+  .cert:hover {
+    border-color: rgba(243, 220, 155, 0.45);
+  }
+}
+
+.cert h3 {
+  font-size: 1.125rem;
+  line-height: 1.25;
+}

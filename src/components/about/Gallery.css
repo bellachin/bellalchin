@@ -1,0 +1,42 @@
+.gallery-stage {
+  position: relative;
+  height: clamp(380px, 56vh, 560px);
+}
+
+.gallery-hint {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+}
+
+.gallery-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(260px, 70%);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 12px;
+}
+
+.gallery-row li {
+  scroll-snap-align: start;
+  display: grid;
+  gap: 8px;
+}
+
+.gallery-row img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.gallery-row li .meta {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--gold);
+}

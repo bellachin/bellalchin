@@ -1,0 +1,42 @@
+.countdown {
+  text-align: center;
+}
+
+.countdown-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 4vw, 44px);
+  font-family: var(--serif);
+  color: var(--ink);
+}
+
+.cd-unit {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.cd-unit + .cd-unit {
+  padding-left: clamp(14px, 4vw, 44px);
+  border-left: 1px solid var(--hairline);
+}
+
+.countdown-caption {
+  margin-top: 22px;
+  color: var(--gold);
+  font-style: italic;
+  font-size: 1.125rem;
+}
+
+.countdown-done {
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--gold);
+}
+
+@media (max-width: 560px) {
+  .countdown-row .counter,
+  .countdown-row [class*='counter'] {
+    font-size: 40px !important;
+  }
+}

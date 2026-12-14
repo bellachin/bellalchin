@@ -1,0 +1,131 @@
+/* The roaming resume rocket. JS moves .rocket (its centre sits on the translate point)
+   and turns .rocket-ship toward its heading. */
+.rocket {
+  --ship: 96px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 15;
+  width: 0;
+  height: 0;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.rocket.is-shown {
+  opacity: 1;
+}
+
+.rocket.is-shown > * {
+  pointer-events: auto;
+}
+
+.rocket-bob {
+  position: absolute;
+  left: calc(var(--ship) / -2);
+  top: calc(var(--ship) / -4);
+  width: var(--ship);
+  height: calc(var(--ship) / 2);
+  animation: rocket-bob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes rocket-bob {
+  from {
+    translate: 0 -4px;
+  }
+  to {
+    translate: 0 4px;
+  }
+}
+
+.rocket-ship,
+.rocket-ship svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rocket-ship {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.rocket-flame {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: rocket-flame 160ms ease-in-out infinite alternate;
+}
+
+@keyframes rocket-flame {
+  from {
+    transform: scaleX(0.7);
+    opacity: 0.8;
+  }
+  to {
+    transform: scaleX(1.15);
+  }
+}
+
+.rocket-tip {
+  position: absolute;
+  bottom: calc(var(--ship) / 4 + 12px);
+  left: 0;
+  translate: -50% 0;
+  padding: 5px 12px;
+  border: 1px solid rgba(243, 220, 155, 0.45);
+  border-radius: 999px;
+  background: rgba(10, 15, 44, 0.85);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.rocket:hover .rocket-bob,
+.rocket:focus-visible .rocket-bob {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .rocket:hover .rocket-tip {
+    background: var(--gold);
+    color: var(--night);
+  }
+}
+
+.rocket:focus-visible {
+  outline: none;
+}
+
+.rocket:focus-visible .rocket-tip {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* reduced motion: parked in the corner */
+.rocket.is-still {
+  top: auto;
+  left: auto;
+  right: calc(var(--ship) / 2 + 24px);
+  bottom: calc(var(--ship) / 4 + 24px);
+}
+
+.rocket.is-still .rocket-bob,
+.rocket.is-still .rocket-flame {
+  animation: none;
+}
+
+@media (max-width: 600px) {
+  .rocket {
+    --ship: 72px;
+  }
+  .rocket-tip {
+    font-size: 0.75rem;
+  }
+}

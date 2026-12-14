@@ -1,0 +1,478 @@
+/* On repeat: two pixel-art app windows (now playing + playlist).
+   Flat colours, thick navy outlines, hard shadows, square corners. */
+.on-repeat {
+  --px-navy: #1b1460;
+  --px-pink: #f0b7e8;
+  --px-peri: #94a4ea;
+  --px-peri-hi: #b4c0f5;
+  --px-white: #fdf6ff;
+  --px-line: 4px;
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  font-family: 'Silkscreen', var(--sans);
+  color: var(--px-navy);
+}
+
+.on-repeat button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.on-repeat button:focus-visible,
+.px-range:focus-visible {
+  outline: 3px dashed var(--px-navy);
+  outline-offset: 2px;
+}
+
+.px-icon {
+  display: block;
+  fill: var(--px-navy);
+}
+
+.px-icon .px-fill {
+  fill: var(--px-white);
+}
+
+/* window chrome */
+.px-window {
+  background: var(--px-pink);
+  border: var(--px-line) solid var(--px-navy);
+  box-shadow: 10px 10px 0 rgba(6, 4, 30, 0.55);
+}
+
+.px-window + .px-window {
+  margin-top: 28px;
+}
+
+.px-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  border-bottom: var(--px-line) solid var(--px-navy);
+}
+
+.px-bar h2,
+.px-bar h3 {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--px-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.px-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.px-dots i {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--px-navy);
+  background: linear-gradient(135deg, var(--px-white) 0 45%, var(--px-peri) 45%);
+}
+
+.px-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2vw, 1.3rem);
+  text-transform: uppercase;
+  color: var(--px-peri);
+  -webkit-text-stroke: 0.5px var(--px-navy);
+  white-space: nowrap;
+}
+
+.px-owner .px-icon {
+  fill: var(--px-navy);
+}
+
+/* inset panel with the double rule */
+.px-body {
+  margin: 10px;
+  padding: 18px;
+  background: var(--px-peri);
+  border: var(--px-line) solid var(--px-navy);
+  box-shadow:
+    inset 0 0 0 4px var(--px-pink),
+    inset 0 0 0 8px var(--px-navy);
+  padding: 26px;
+}
+
+/* now playing */
+.px-now {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.px-frame {
+  padding: 6px;
+  background: var(--px-peri-hi);
+  border: var(--px-line) solid var(--px-navy);
+  animation: px-in 360ms steps(4) both;
+}
+
+@keyframes px-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.art {
+  display: block;
+  overflow: hidden;
+  background: var(--px-navy);
+}
+
+.art img,
+.art .px-moon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.px-moon {
+  image-rendering: pixelated;
+}
+
+.px-cover {
+  aspect-ratio: 1;
+  border: 3px solid var(--px-navy);
+}
+
+.px-info {
+  display: grid;
+  gap: 18px;
+  text-align: center;
+}
+
+.px-swap {
+  animation: px-in 320ms steps(4) both;
+}
+
+.px-title {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--px-navy);
+  overflow-wrap: anywhere;
+}
+
+.px-artist {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  color: var(--px-navy);
+  opacity: 0.75;
+}
+
+/* seek bar: a navy line with a square pink knob */
+.px-seek {
+  display: grid;
+  gap: 6px;
+}
+
+.px-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: linear-gradient(var(--px-navy), var(--px-navy)) 0 50% / 100% 4px no-repeat;
+  cursor: pointer;
+}
+
+.px-range:disabled {
+  cursor: default;
+}
+
+.px-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--px-pink);
+  border: 4px solid var(--px-navy);
+  border-radius: 0;
+  box-shadow: inset -3px -3px 0 rgba(27, 20, 96, 0.25);
+}
+
+.px-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--px-pink);
+  border: 4px solid var(--px-navy);
+  border-radius: 0;
+}
+
+.px-time {
+  font-size: 0.8125rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.px-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.px-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 3px solid transparent;
+  transition: transform 80ms steps(2);
+}
+
+.px-controls button:hover {
+  border-color: var(--px-navy);
+  background: var(--px-peri-hi);
+}
+
+.px-controls button.is-on {
+  border-color: var(--px-navy);
+  background: var(--px-pink);
+}
+
+.px-controls button.is-on .px-fill {
+  fill: var(--px-pink);
+}
+
+.px-controls button:active {
+  transform: translate(2px, 2px);
+}
+
+/* the real Spotify player strip */
+/* Spotify draws a rounded card, so round the frame to match: 4px border + 12px inner radius. */
+.px-embed {
+  position: relative;
+  min-height: 80px;
+  margin-top: 22px;
+  border: var(--px-line) solid var(--px-navy);
+  border-radius: 16px;
+  background: var(--px-navy);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.px-embed iframe {
+  display: block;
+  border: 0;
+  border-radius: 12px;
+  color-scheme: normal;
+}
+
+.px-embed.is-empty iframe {
+  visibility: hidden;
+}
+
+.px-embed-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--px-pink);
+  background: var(--px-navy);
+}
+
+/* playlist */
+.px-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.px-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 4px;
+  border: 3px solid transparent;
+}
+
+.px-list li.is-current {
+  background: var(--px-pink);
+  border-color: var(--px-navy);
+  box-shadow: 4px 4px 0 var(--px-navy);
+}
+
+@media (hover: hover) {
+  .px-list li:not(.is-current):hover {
+    background: var(--px-peri-hi);
+    border-color: var(--px-navy);
+  }
+}
+
+.px-song {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px;
+  text-align: left;
+}
+
+.px-num {
+  font-weight: 700;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.px-song-art {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--px-navy);
+}
+
+.px-song:active .px-song-art {
+  transform: translate(2px, 2px);
+}
+
+.px-song-text {
+  display: grid;
+  min-width: 0;
+}
+
+.px-song-title {
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.px-song-artist {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.px-heart {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+
+.px-heart.is-on .px-fill {
+  fill: #ff6fb5;
+}
+
+.px-heart.is-on .px-icon {
+  animation: px-pop 300ms steps(3);
+}
+
+@keyframes px-pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+/* stepped equalizer on the playing song */
+.px-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  margin-left: auto;
+}
+
+.px-eq i {
+  width: 4px;
+  height: 100%;
+  background: var(--px-navy);
+  transform-origin: bottom;
+  animation: px-eq 900ms steps(4) infinite alternate;
+}
+
+.px-eq i:nth-child(2) {
+  animation-delay: -300ms;
+}
+
+.px-eq i:nth-child(3) {
+  animation-delay: -600ms;
+}
+
+@keyframes px-eq {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+
+.or-note {
+  margin-top: 26px;
+  text-align: center;
+}
+
+.or-toast {
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-frame,
+  .px-swap,
+  .px-eq i,
+  .px-heart.is-on .px-icon {
+    animation: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .px-body {
+    margin: 6px;
+    padding: 18px 16px;
+  }
+  .px-now {
+    grid-template-columns: 1fr;
+  }
+  .px-frame {
+    width: min(260px, 100%);
+    margin-inline: auto;
+  }
+  .px-list {
+    grid-template-columns: 1fr;
+  }
+  .px-song-art {
+    width: 52px;
+    height: 52px;
+  }
+  .px-owner {
+    display: none;
+  }
+}
