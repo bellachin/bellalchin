@@ -9,15 +9,15 @@ export const aboutIntro = [
 // Carousel photos. To add one, put it in public/photos/gallery/ (JPG, under 400 KB,
 // about 1200 px on the long side) and add a line below. `src` has no leading slash.
 export const gallery = [
-  { src: 'photos/gallery/01.jpg', caption: 'Japan', alt: 'Mount Fuji behind a pagoda in Japan' },
-  { src: 'photos/gallery/02.jpg', caption: 'BTS', alt: 'A BTS concert stage lit up in a packed stadium' },
-  { src: 'photos/gallery/03.jpg', caption: 'Cape Cod', alt: 'Stars over Cape Cod at night' },
-  { src: 'photos/gallery/04.jpg', caption: 'Game night', alt: 'A VALORANT scoreboard from game night' },
-  { src: 'photos/gallery/05.jpg', caption: 'Chicago', alt: 'Bella taking a selfie at the Bean in Chicago' },
-  { src: 'photos/gallery/06.jpg', caption: 'Recent eats', alt: 'A tuna poke bowl' },
-  { src: 'photos/gallery/07.jpg', caption: 'Co-op life', alt: 'Bella and co-op friends under a neon sign' },
+  { src: 'photos/gallery/01.jpg', caption: 'mt. fuji from trip to japan', alt: 'Mount Fuji behind a pagoda in Japan' },
+  { src: 'photos/gallery/02.jpg', caption: 'bts concert', alt: 'A BTS concert stage lit up in a packed stadium' },
+  { src: 'photos/gallery/03.jpg', caption: 'stars from cape cod', alt: 'Stars over Cape Cod at night' },
+  { src: 'photos/gallery/04.jpg', caption: 'some aqua valorant gaming', alt: 'A VALORANT scoreboard from game night' },
+  { src: 'photos/gallery/05.jpg', caption: 'chitown', alt: 'Bella taking a selfie at the Bean in Chicago' },
+  { src: 'photos/gallery/06.jpg', caption: 'recent  eats', alt: 'A tuna poke bowl' },
+  { src: 'photos/gallery/07.jpg', caption: 'life @ co-op', alt: 'Bella and co-op friends under a neon sign' },
   { src: 'photos/gallery/08.jpg', caption: 'PawHacks', alt: 'Bella on stage at PawHacks in front of the sponsors slide' },
-  { src: 'photos/gallery/09.jpg', caption: 'Fav animal', alt: 'A fluffy white Samoyed up close' }
+  { src: 'photos/gallery/09.jpg', caption: 'fav animal', alt: 'A fluffy white Samoyed up close' }
 ];
 
 export const placeholderCaptions = ['Boston', 'PawHacks', 'Co-op life', 'Game night', 'Campus', 'Off the clock'];
