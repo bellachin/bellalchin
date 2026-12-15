@@ -256,7 +256,7 @@ export const skills = [
 
 export const certs = [
   ['Environmental, Social & Governance (ESG)', 'Bloomberg', 'Nov 2026'],
-  ['Bloomberg Market Concepts', 'Bloomberg', 'Apr 2026'],
+  ['Bloomberg Market Concepts', 'Bloomberg', 'Dec 2026'],
   ['Databricks for Data Engineering', 'Databricks', ''],
   ['Databricks Fundamentals Accreditation', 'Databricks', ''],
   ['Intro to Distributed SQL & CockroachDB', 'Cockroach Labs', 'Jun 2025'],
